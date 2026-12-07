@@ -80,6 +80,14 @@ const content = {
     systemsTitle: 'اتوماسیون فروش و دستیارهای هوشمند',
     systemsIntro: 'دو سیستمی که ساخته‌ام و یک پروژه که هنوز در حال توسعه است.',
     systemsLink: 'ببین چطور فرایند فروش را خودکار کردم',
+    featuredTitle: 'سه پروژهٔ منتخب',
+    featuredIntro: 'از تولید ویدیو برای یک برند صنعتی تا طراحی کمپین و پیگیری فروش.',
+    archiveJump: 'رفتن به آرشیو کامل',
+    featured: [
+      ['ویدیوی صنعتی · میتراوین', 'تصویربرداری و تدوین', 'معرفی فرایند لمینیت پروفیل‌های UPVC برای مخاطب تخصصی.', 'تماشای ویدیو'],
+      ['کمپین نوروزی · آروان تراول', 'طراحی گرافیک', 'سه طرح تبلیغاتی برای تورهای دبی، استانبول و آنتالیا.', 'دیدن طرح‌های کمپین'],
+      ['کمپین تعویض کولر · آقای تأسیسات', 'کمپین و پیگیری فروش', 'از تیزر اینستاگرام و کامنت «۲۰» تا ثبت درخواست و پیگیری تیم فروش.', 'دیدن مسیر کمپین'],
+    ],
     campaignLabel: 'نمونهٔ کمپین',
     campaignTitle: 'کمپین تعویض کولر آقای تأسیسات',
     campaignBody: 'برای این کمپین، ایده و تیزرهای اینستاگرام را به مسیر ثبت درخواست وصل کردم. مخاطب با کامنت «۲۰» اطلاعات طرح را در دایرکت می‌گرفت و می‌توانست درخواستش را برای پیگیری تیم فروش ثبت کند.',
@@ -177,6 +185,14 @@ const content = {
     systemsTitle: 'Sales automation & AI assistants',
     systemsIntro: 'Two systems I’ve built and one project still in development.',
     systemsLink: 'See how I automated sales follow-up',
+    featuredTitle: 'Three selected projects',
+    featuredIntro: 'From industrial video production to campaign design and sales follow-up.',
+    archiveJump: 'Jump to the full archive',
+    featured: [
+      ['Industrial video · Mitrawin', 'Filming & editing', 'An introduction to uPVC profile lamination for an industry audience.', 'Watch the video'],
+      ['Nowruz campaign · Arvan Travel', 'Graphic design', 'Three campaign designs for tours to Dubai, Istanbul, and Antalya.', 'View the campaign designs'],
+      ['Air-cooler trade-in · Mr. Taasisat', 'Campaign & sales follow-up', 'From Instagram videos and a “comment 20” call to action to sign-ups and sales follow-up.', 'See how the campaign worked'],
+    ],
     campaignLabel: 'CAMPAIGN EXAMPLE',
     campaignTitle: 'Mr. Taasisat air-cooler trade-in campaign',
     campaignBody: 'I connected the campaign’s Instagram videos to a sign-up flow. People who commented “20” received the offer details by DM and could submit a request for the sales team to follow up.',
@@ -294,9 +310,10 @@ export default function Home() {
     let scrollFrame = 0;
     const goToGallery = () => {
       const hash = window.location.hash;
-      if (!['#work', '#logo-design', '#sales-systems', '#contact'].includes(hash)) return;
+      const target = hash === '#logo-design' ? 2 : hash === '#mitrawin-film' ? 0 : hash === '#arvan-nowruz' ? 4 : -1;
+      if (target < 0 && !['#work', '#portfolio-archive', '#sales-systems', '#cooler-trade-in', '#contact'].includes(hash)) return;
       setEntered(true);
-      if (hash === '#logo-design') setOpenPortfolio(open => open.includes(2) ? open : [...open, 2]);
+      if (target >= 0) setOpenPortfolio(open => open.includes(target) ? open : [...open, target]);
       window.cancelAnimationFrame(scrollFrame);
       scrollFrame = window.requestAnimationFrame(() => {
         document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant', block: 'start' });
@@ -538,9 +555,38 @@ export default function Home() {
           <p className="section-kicker reveal">{t.workKicker}</p>
           <h2 className="section-title reveal">{t.workTitle}</h2>
           <p className="body-copy reveal">{t.workIntro}</p>
-          <a className="systems-jump reveal" href="#sales-systems">{t.systemsLink} <span aria-hidden="true">↓</span></a>
+          <div className="work-shortcuts reveal">
+            <a className="systems-jump" href="#portfolio-archive">{t.archiveJump} <span aria-hidden="true">↓</span></a>
+            <a className="systems-jump" href="#sales-systems">{t.systemsLink} <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
-        <section className="portfolio-browser reveal" aria-label={t.portfolioLabel}>
+        <section className="featured-work" aria-labelledby="featured-work-title">
+          <div className="systems-heading reveal">
+            <h3 id="featured-work-title">{t.featuredTitle}</h3>
+            <p className="body-copy">{t.featuredIntro}</p>
+          </div>
+          <div className="featured-grid">
+            {t.featured.map(([title, role, body, link], index) => {
+              const [{ poster }, { images: arvan }, { images: cooler }] = [productionClips[2], designProjects[designProjects.length - 1], bannerProjects[2]];
+              const preview = [poster, arvan[0].src, cooler[0].src][index];
+              const destination = ['#mitrawin-film', '#arvan-nowruz', '#cooler-trade-in'][index];
+              return (
+                <article className="featured-card reveal" key={destination}>
+                  <a className="featured-preview" href={destination} tabIndex={-1} aria-hidden="true">
+                    <img src={preview} alt="" loading="lazy" decoding="async" />
+                  </a>
+                  <div className="featured-card-copy">
+                    <p className="featured-role">{role}</p>
+                    <h4>{title}</h4>
+                    <p>{body}</p>
+                    <a className="featured-action" href={destination}>{link} <span aria-hidden="true">↓</span></a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+        <section className="portfolio-browser reveal" id="portfolio-archive" aria-label={t.portfolioLabel}>
           <header className="portfolio-browser-head">
             <div><span>{t.portfolioLabel}</span><h3>{t.portfolioTitle}</h3></div>
             <p>{t.portfolioNote}</p>
@@ -597,8 +643,8 @@ export default function Home() {
                     )}
                     {isOpen && (index === 0 || index === 1) && (
                       <div className="portfolio-video-grid">
-                        {productionClips.map(clip => (
-                          <figure className="portfolio-design-card portfolio-video-card" key={clip.src}>
+                        {productionClips.map((clip, clipIndex) => (
+                          <figure className="portfolio-design-card portfolio-video-card" id={index === 0 && clipIndex === 2 ? 'mitrawin-film' : undefined} key={clip.src}>
                             <figcaption>
                               <h5>{isFa ? clip.fa : clip.en}</h5>
                               <p>{isFa ? 'تصویربرداری و تدوین: علیرضا اورعی' : 'Filmed and edited by Alireza Oraee'}</p>
@@ -620,7 +666,7 @@ export default function Home() {
                     {isOpen && index !== 0 && index !== 1 && index !== 9 && (designs.length > 0 ? (
                       <div className="portfolio-design-grid">
                         {designs.map((project) => (
-                          <article className="portfolio-design-card" key={project.en}>
+                          <article className="portfolio-design-card" id={project.en === 'Arvan Travel | Nowruz campaign' ? 'arvan-nowruz' : undefined} key={project.en}>
                             <h5>{isFa ? project.fa : project.en}</h5>
                             <p>{isFa ? project.typeFa : project.typeEn}</p>
                             <div className="portfolio-design-images">
@@ -685,7 +731,7 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <article className="campaign-note reveal">
+          <article className="campaign-note reveal" id="cooler-trade-in">
             <p>{t.campaignLabel}</p>
             <h4>{t.campaignTitle}</h4>
             <p>{t.campaignBody}</p>

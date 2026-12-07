@@ -353,3 +353,30 @@ footer .monogram { justify-self: start; color: var(--paper); }[dir='rtl'] footer
 .network-name { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; }
 .network-name small { color: var(--copper); font-size: 13px; }
 .contact-copy .links-note { font: 400 clamp(14px, 1.18vw, 17px)/1.8 'IranSansX', sans-serif; letter-spacing: normal; }
+
+/* Selected projects are quick entry points into the full archive. */
+.work-shortcuts { display: flex; flex-wrap: wrap; column-gap: 22px; }
+.work-shortcuts .systems-jump { margin-block-start: 2px; }
+.featured-work { margin-block-end: clamp(42px, 7vw, 106px); }
+.featured-work .systems-heading { margin-block-end: clamp(18px, 2.8vw, 34px); }
+.featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr)); gap: clamp(12px, 1.7vw, 24px); }
+.featured-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--line); background: #100e0d; }
+.featured-preview { display: block; overflow: hidden; background: #080808; }
+.featured-preview img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .3s ease; }
+.featured-card:first-child img { object-position: center 44%; }
+.featured-card:last-child img { object-fit: contain; }
+.featured-card:hover img { transform: scale(1.035); }
+.featured-card-copy { display: flex; flex: 1; flex-direction: column; gap: 9px; padding: clamp(16px, 2vw, 29px); }
+.featured-card-copy h4 { margin: 0; font: 800 clamp(21px, 2vw, 36px)/1.3 'Lahzeh'; text-wrap: balance; }
+.featured-card-copy p { margin: 0; font-size: 13px; line-height: 1.7; color: #c4bcb0; }
+.featured-card-copy .featured-role { color: var(--copper); font-size: 11px; }
+.featured-action { align-self: flex-start; display: inline-flex; min-height: 44px; margin-block-start: auto; align-items: center; gap: 8px; text-decoration: underline; text-underline-offset: .3em; color: var(--paper); font-size: 13px; }
+.featured-action:hover { color: var(--copper); }
+.featured-action:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+#portfolio-archive, #mitrawin-film, #arvan-nowruz, #cooler-trade-in { scroll-margin-block-start: 96px; }
+@media (max-width: 540px) {
+  .featured-preview img { aspect-ratio: 16 / 9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .featured-preview img { transition: none; }
+}

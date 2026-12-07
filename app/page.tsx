@@ -217,6 +217,8 @@ const bannerProjects = [
 const performanceClips = [
   { src: new URL('./portfolio-performance-1.mp4', import.meta.url).href, poster: new URL('./portfolio-performance-1.webp', import.meta.url).href, fa: 'اجرای جلوی دوربین در تعمیرگاه', en: 'On-camera performance in a workshop' },
   { src: new URL('./portfolio-performance-2.mp4', import.meta.url).href, poster: new URL('./portfolio-performance-2.webp', import.meta.url).href, fa: 'اجرای جلوی دوربین، گفتار مستقیم', en: 'Direct-to-camera performance' },
+  { src: new URL('./portfolio-performance-3.mp4', import.meta.url).href, poster: new URL('./portfolio-performance-3.webp', import.meta.url).href, fa: 'اجرای جلوی دوربین، سفر شمال', en: 'On-camera performance about a trip to northern Iran' },
+  { src: new URL('./portfolio-performance-4.mp4', import.meta.url).href, poster: new URL('./portfolio-performance-4.webp', import.meta.url).href, fa: 'اجرای جلوی دوربین، تیزر کوتاه', en: 'On-camera performance in a short promo' },
 ];
 
 const athleteImages = [
@@ -514,7 +516,7 @@ export default function Home() {
                   </h4>
                   <div className="portfolio-accordion-panel" id={panelId} aria-labelledby={triggerId} hidden={!isOpen}>
                     {isOpen && index === 8 && (
-                      <a className="performance-jump" href="#athlete">{isFa ? 'تماشای دو ویدیو در اسلایدر پایین' : 'Watch two videos in the slider below'} ↓</a>
+                      <a className="performance-jump" href="#athlete">{isFa ? 'تماشای ویدیوها در اسلایدر پایین' : 'Watch the videos in the slider below'} ↓</a>
                     )}
                     {isOpen && (designs.length > 0 ? (
                       <div className="portfolio-design-grid">

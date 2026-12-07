@@ -303,7 +303,7 @@ footer .monogram { justify-self: start; color: var(--paper); }[dir='rtl'] footer
 
 .performance-jump { display: inline-flex; color: var(--paper); margin-block-end: 14px; text-underline-offset: 4px; font-size: 13px; }
 .performance-jump:hover, .performance-jump:focus-visible { color: var(--copper); }
-.athlete-scroll { height: 440vh; }
+.athlete-scroll { height: 520vh; }
 [dir='ltr'] .athlete-track { flex-direction: row-reverse; }
 .athlete-track .athlete-clip { display: grid; grid-template-rows: auto minmax(0,1fr); align-content: stretch; }
 .athlete-track .athlete-clip figcaption { position: static; grid-row: 1; padding: 14px 18px; letter-spacing: normal; background: #141210; }

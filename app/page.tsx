@@ -221,6 +221,17 @@ const performanceClips = [
   { src: new URL('./portfolio-performance-4.mp4', import.meta.url).href, poster: new URL('./portfolio-performance-4.webp', import.meta.url).href, fa: 'اجرای جلوی دوربین، تیزر کوتاه', en: 'On-camera performance in a short promo' },
 ];
 
+const productionClips = [
+  { src: new URL('./portfolio-production-1.mp4', import.meta.url).href, poster: new URL('./portfolio-production-1.webp', import.meta.url).href, fa: 'ویدیوی معرفی خدمات', en: 'Service explainer video' },
+  { src: new URL('./portfolio-production-2.mp4', import.meta.url).href, poster: new URL('./portfolio-production-2.webp', import.meta.url).href, fa: 'ویدیوی داستانی تبلیغاتی', en: 'Narrative promotional video' },
+];
+
+function pauseOtherPortfolioVideos(current: HTMLVideoElement) {
+  document.querySelectorAll<HTMLVideoElement>('video[data-portfolio-video]').forEach(video => {
+    if (video !== current) video.pause();
+  });
+}
+
 const athleteImages = [
   assetPath('/images/ali-handstand-blocks.jpg'),
   assetPath('/images/ali-handstand.jpg'),
@@ -518,7 +529,21 @@ export default function Home() {
                     {isOpen && index === 8 && (
                       <a className="performance-jump" href="#athlete">{isFa ? 'تماشای ویدیوها در اسلایدر پایین' : 'Watch the videos in the slider below'} ↓</a>
                     )}
-                    {isOpen && (designs.length > 0 ? (
+                    {isOpen && (index === 0 || index === 1) && (
+                      <div className="portfolio-video-grid">
+                        {productionClips.map(clip => (
+                          <figure className="portfolio-design-card portfolio-video-card" key={clip.src}>
+                            <figcaption>
+                              <h5>{isFa ? clip.fa : clip.en}</h5>
+                              <p>{isFa ? 'تصویربرداری و تدوین: علیرضا اورعی' : 'Filmed and edited by Alireza Oraee'}</p>
+                            </figcaption>
+                            <video src={clip.src} poster={clip.poster} controls playsInline preload="none" data-portfolio-video
+                              aria-label={isFa ? clip.fa : clip.en} onPlay={event => pauseOtherPortfolioVideos(event.currentTarget)} />
+                          </figure>
+                        ))}
+                      </div>
+                    )}
+                    {isOpen && index !== 0 && index !== 1 && (designs.length > 0 ? (
                       <div className="portfolio-design-grid">
                         {designs.map((project) => (
                           <article className="portfolio-design-card" key={project.en}>
@@ -591,12 +616,8 @@ export default function Home() {
           <div className="athlete-track">
             {performanceClips.map((clip, index) => (
               <figure className="athlete-clip" key={clip.src}>
-                <video src={clip.src} poster={clip.poster} controls playsInline preload="none" aria-label={isFa ? clip.fa : clip.en} onPlay={(event) => {
-                  const current = event.currentTarget;
-                  current.closest('.athlete-track')?.querySelectorAll('video').forEach(video => {
-                    if (video !== current) video.pause();
-                  });
-                }} />
+                <video src={clip.src} poster={clip.poster} controls playsInline preload="none" data-portfolio-video
+                  aria-label={isFa ? clip.fa : clip.en} onPlay={event => pauseOtherPortfolioVideos(event.currentTarget)} />
                 <figcaption><span>0{index + 1}</span>{isFa ? clip.fa : clip.en}</figcaption>
               </figure>
             ))}

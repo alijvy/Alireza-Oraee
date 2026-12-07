@@ -3,6 +3,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WebGLScene from './WebGLScene';
 
+const linkedInUrl = 'https://www.linkedin.com/in/alireza-oraee-0a45141b3/';
+const narrationSamples = ['DbxUVbCgJ9y', 'DR1h6-mDPVu', 'DRSUPdREU5W'].map(id => `https://www.instagram.com/reel/${id}/`);
+const onCameraSamples = ['DP8NbPxjVT8', 'DPn42RHDPWU', 'DeHHnO3jUvX', 'DcO0VhrtAq_', 'DbxgKEKtvDU', 'Da4TLVEMgQR', 'DaSXctFxoLT', 'Da2OxUeJJEU', 'DYuBGMyocc7', 'DVOvi5-iE7c', 'DZDUbD_IEph'].map(id => `https://www.instagram.com/${id === 'DeHHnO3jUvX' ? 'p' : 'reel'}/${id}/`);
+
 const content = {
   fa: {
     enter: 'ورود به جهان من',
@@ -24,7 +28,7 @@ const content = {
     manifesto: ['مهارت را می‌سازم.', 'بدن را می‌سازم.', 'برند را می‌سازم.'],
     aboutKicker: 'فصل اول / هویت',
     aboutTitle: 'فقط یک ادیتور نیستم؛ کل مسیر را می‌بینم.',
-    aboutBody: 'من علیرضا هستم؛ تولیدکننده محتوا و استراتژیست خلاق. از ایده‌پردازی و سناریونویسی تا فیلم‌برداری، تدوین، طراحی، انتشار و اتصال محتوا به فرایند فروش، روی تمام مسیر تولید محتوا کار می‌کنم. تجربه‌ام بازارهای B2C و B2B را پوشش می‌دهد و در کنار آن، کریتور هوش مصنوعی، بیت‌پرودیوسر و ورزشکار کلیستنیکس هستم.',
+    aboutBody: 'من علیرضا اورعی‌ام، استراتژیست خلاق و تولیدکنندهٔ محتوا. از سال ۱۳۹۶ در حوزهٔ مدیا کار می‌کنم: از سناریو، اجرای جلوی دوربین و نریشن تا عکاسی، فیلم‌برداری، تدوین، طراحی و ساخت موسیقی. برای برندهای B2B و B2C کمپین فروش طراحی و اجرا می‌کنم و مسیر جذب لید تا پیگیری را با CRM و اتوماسیون هوش مصنوعی می‌سازم. به کسب‌وکارهایی که تازه می‌خواهند آنلاین شروع کنند هم در انتخاب مسیر محتوا و جذب اولین مشتری‌ها مشاوره می‌دهم.',
     pillars: [
       ['CREATOR', 'ایده، تصویر، صدا و اجرا'],
       ['STRATEGIST', 'محتوا، سیستم و اثر تجاری'],
@@ -38,8 +42,8 @@ const content = {
     experienceKicker: 'فصل دوم / تجربه',
     experienceTitle: 'وقتی خلاقیت به سیستم تبدیل می‌شود.',
     experiences: [
-      ['اکنون', 'آقای تأسیسات', 'سرپرست تیم تولید محتوا', 'مدیریت صفر تا صد محتوا، کمپین، ویدیو، طراحی و اتصال اینستاگرام به CRM و تیم فروش.'],
-      ['B2B', 'میتراوین', 'مدیر شبکه‌های اجتماعی و کریتور', 'ساخت محتوای آموزشی، صنعتی و محصول‌محور برای بازار تخصصی رنگ و لمینیت UPVC.'],
+      ['اسفند ۱۴۰۴ تا مهر ۱۴۰۵', 'آقای تأسیسات', 'سرپرست تولید محتوا · فریلنس', 'هدایت تولید محتوای کمپین‌های فروش اینستاگرام و اتصال مسیر دریافت درخواست به CRM و پیگیری تیم فروش.'],
+      ['خرداد ۱۴۰۱ تا اکنون', 'میتراوین', 'مدیر شبکه‌های اجتماعی و تولیدکنندهٔ محتوا · پروژه‌ای', 'تولید محتوای آموزشی، صنعتی و محصول‌محور برای بازار تخصصی رنگ و لمینیت پروفیل‌های UPVC.'],
       ['SELECTED', 'ECU تهران / فرش فستیوال / آروان تراول', 'تولید محتوا و اجرا', 'سناریو، نریشن، مدیریت اینستاگرام و تولید محتوای پروژه‌ای در فضاهای متفاوت.'],
       ['SPORT', 'Irisin Sport Club', 'کریتور ورزشی', 'تولید محتوای کلیستنیکس و کراس‌فیت، آموزش حرکات و معرفی کلاس‌ها.'],
     ],
@@ -48,8 +52,10 @@ const content = {
     workIntro: 'هر خروجی باید بخشی از یک سیستم بزرگ‌تر باشد؛ از Hook تا CTA و از ورودی تا پیگیری.',
     portfolioLabel: 'آرشیو نمونه‌کارها / ۱۲ دسته',
     portfolioTitle: 'نمونه‌کارها را بر اساس تخصص ببین.',
-    portfolioNote: 'هر دسته یک فضای مستقل برای نمایش پروژه‌ها دارد؛ فایل‌های واقعی در مرحله بعد به همین آرشیو اضافه می‌شوند.',
-    portfolioReady: 'فضای آماده برای افزودن نمونه‌کار',
+    portfolioNote: 'نمونه‌های اجرا و نریشن را می‌توانید در این بخش، از طریق لینک پست‌های اصلی در اینستاگرام ببینید.',
+    portfolioReady: 'هنوز نمونه‌ای در این دسته منتشر نشده است.',
+    sampleLabel: 'نمونه',
+    samplePlatform: 'اینستاگرام',
     portfolioCategories: [
       ['نمونه‌کار تصویربرداری', 'CINEMATOGRAPHY'],
       ['نمونه‌کار ادیت ویدیو', 'VIDEO EDITING'],
@@ -87,8 +93,7 @@ const content = {
     contactKicker: 'آخرین فصل / شروع بعدی',
     contactTitle: 'بیایید چیزی بسازیم که دیده شود و اثر بگذارد.',
     contactBody: 'برای همکاری در استراتژی محتوا، تولید ویدیو، کمپین، سیستم‌های محتوا و پروژه‌های خلاق آماده‌ام.',
-    linksNote: 'لینک شبکه‌ها در نسخه بعدی اضافه می‌شود.',
-    networks: ['INSTAGRAM', 'YOUTUBE', 'FACEBOOK', 'LINKEDIN'],
+    linksNote: 'برای همکاری یا دیدن سوابق بیشتر، در لینکدین پیام بدهید.',
     soundOn: 'صدا روشن',
     soundOff: 'صدا خاموش',
     footer: 'ساخته‌شده در تقاطع خلاقیت، عملکرد و تکنولوژی.',
@@ -113,7 +118,7 @@ const content = {
     manifesto: ['BUILD SKILLS.', 'BUILD BODY.', 'BUILD BRAND.'],
     aboutKicker: 'CHAPTER ONE / IDENTITY',
     aboutTitle: 'I am not just an editor. I see the entire path.',
-    aboutBody: "I'm Ali, a Content Creator and Creative Strategist. I work across the whole creative journey—from idea and script to shooting, editing, design, publishing, and connecting content to sales. My experience spans B2C and B2B work. I am also an AI creator, beat producer, and calisthenics athlete.",
+    aboutBody: "I’m Alireza Oraee, a creative strategist and multidisciplinary creator. I’ve worked in media for nearly a decade, across scriptwriting, on-camera presentation, voiceover, photography, video production, design, and music production. I plan and run sales campaigns for B2B and B2C brands and build lead capture and follow-up workflows with CRM and AI automation. I also advise businesses on getting started online, from their first content to reaching their first customers.",
     pillars: [
       ['CREATOR', 'Ideas, images, sound, and performance'],
       ['STRATEGIST', 'Content, systems, and business impact'],
@@ -127,8 +132,8 @@ const content = {
     experienceKicker: 'CHAPTER TWO / EXPERIENCE',
     experienceTitle: 'When creativity becomes a system.',
     experiences: [
-      ['NOW', 'Mr. Taasisat', 'Content Lead', 'End-to-end content, campaigns, video, design, and the connection between Instagram, CRM, and the sales team.'],
-      ['B2B', 'Mitrawin', 'Social Media Manager & Creator', 'Educational, industrial, and product-led content for the specialist UPVC color and lamination market.'],
+      ['Mar–Oct 2026', 'Mr. Taasisat', 'Content Lead · Freelance', 'Led campaign content production and helped connect Instagram inquiries to lead capture, CRM records, and sales follow-up.'],
+      ['Jun 2022–Present', 'Mitrawin', 'Social Media Manager & Content Creator · Freelance', 'Project-based educational, industrial, and product content for the specialist uPVC profile color and lamination market.'],
       ['SELECTED', 'ECU Tehran / Farsh Festival / Arvan Travel', 'Content & Performance', 'Scripts, narration, social management, and project-based creative production across different industries.'],
       ['SPORT', 'Irisin Sport Club', 'Sports Content Creator', 'Calisthenics and CrossFit content, movement education, and class promotion.'],
     ],
@@ -137,8 +142,10 @@ const content = {
     workIntro: 'Every output should be part of a larger system—from hook to CTA, and from incoming lead to follow-up.',
     portfolioLabel: 'PORTFOLIO ARCHIVE / 12 CATEGORIES',
     portfolioTitle: 'Explore the work by discipline.',
-    portfolioNote: 'Each category has its own project space. Real case-study files can be connected to this archive in the next phase.',
-    portfolioReady: 'READY FOR PORTFOLIO FILES',
+    portfolioNote: 'Explore on-camera and voiceover samples through the original Instagram posts.',
+    portfolioReady: 'No samples are published in this category yet.',
+    sampleLabel: 'Sample',
+    samplePlatform: 'Instagram',
     portfolioCategories: [
       ['Cinematography', 'CAMERA / DIRECTION'],
       ['Video Editing', 'EDIT / MOTION'],
@@ -176,8 +183,7 @@ const content = {
     contactKicker: 'FINAL CHAPTER / THE NEXT START',
     contactTitle: "Let's build something people notice—and remember.",
     contactBody: 'Open to collaborations in content strategy, video production, campaigns, content systems, and ambitious creative work.',
-    linksNote: 'Social links will be connected in the next revision.',
-    networks: ['INSTAGRAM', 'YOUTUBE', 'FACEBOOK', 'LINKEDIN'],
+    linksNote: 'For projects and collaborations, get in touch on LinkedIn.',
     soundOn: 'SOUND ON',
     soundOff: 'SOUND OFF',
     footer: 'Built at the intersection of creativity, performance, and technology.',
@@ -203,6 +209,7 @@ export default function Home() {
   const soundRef = useRef<import('howler').Howl | null>(null);
   const isFa = language === 'fa';
   const t = content[language];
+  const activeSamples = activePortfolio === 7 ? narrationSamples : activePortfolio === 8 ? onCameraSamples : [];
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -447,13 +454,24 @@ export default function Home() {
             <div className="portfolio-preview-copy">
               <span>{String(activePortfolio + 1).padStart(2, '0')} / 12</span>
               <h4>{t.portfolioCategories[activePortfolio][0]}</h4>
-              <p>{t.portfolioReady}</p>
+              {activeSamples.length === 0 && <p>{t.portfolioReady}</p>}
             </div>
-            <div className="portfolio-preview-frame" aria-hidden="true">
+            {activeSamples.length > 0 ? (
+              <ol className="portfolio-sample-list">
+                {activeSamples.map((url, index) => (
+                  <li key={url}>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      <strong>{t.sampleLabel} {String(index + 1).padStart(2, '0')}</strong>
+                      <span>{t.samplePlatform}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            ) : <div className="portfolio-preview-frame" aria-hidden="true">
               <span>{t.portfolioCategories[activePortfolio][1]}</span>
               <b>{String(activePortfolio + 1).padStart(2, '0')}</b>
               <i>＋</i>
-            </div>
+            </div>}
           </div>
         </section>
         <div className="project-grid">
@@ -520,7 +538,7 @@ export default function Home() {
           <p className="body-copy reveal">{t.contactBody}</p>
           <p className="links-note reveal">{t.linksNote}</p>
           <div className="network-list reveal">
-            {t.networks.map((network, index) => <span key={network}><i>0{index + 1}</i>{network}<b>↗</b></span>)}
+            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer"><i>01</i>LINKEDIN<b aria-hidden="true">↗</b></a>
           </div>
         </div>
       </section>

@@ -24,12 +24,19 @@ export default function WebGLScene() {
     const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 100);
     camera.position.set(0, 0, 8);
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: performanceTier !== 'eco',
-      powerPreference: 'low-power',
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: performanceTier !== 'eco',
+        powerPreference: 'low-power',
+      });
+    } catch {
+      // The decorative canvas is optional; the portfolio still works without WebGL.
+      delete document.documentElement.dataset.performance;
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatioCap));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x070707, 0);

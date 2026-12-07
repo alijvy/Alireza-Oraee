@@ -226,6 +226,7 @@ const productionClips = [
   { src: new URL('./portfolio-production-2.mp4', import.meta.url).href, poster: new URL('./portfolio-production-2.webp', import.meta.url).href, fa: 'ویدیوی داستانی تبلیغاتی', en: 'Narrative promotional video' },
   { src: new URL('./portfolio-production-3.mp4', import.meta.url).href, poster: new URL('./portfolio-production-3.webp', import.meta.url).href, fa: 'میتراوین | ویدیوی صنعتی', en: 'Mitrawin | Industrial video' },
   { src: new URL('./portfolio-production-4.mp4', import.meta.url).href, poster: new URL('./portfolio-production-4.webp', import.meta.url).href, fa: 'تیزر آماده‌سازی قهوه', en: 'Coffee preparation promo' },
+  { src: new URL('./portfolio-production-5.mp4', import.meta.url).href, poster: new URL('./portfolio-production-5.webp', import.meta.url).href, fa: 'امیر و سام | تیزر رستوران', en: 'Amir & Sam | Restaurant promo' },
 ];
 
 function pauseOtherPortfolioVideos(current: HTMLVideoElement) {

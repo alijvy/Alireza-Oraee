@@ -4,6 +4,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WebGLScene from './WebGLScene';
 
 const linkedInUrl = 'https://www.linkedin.com/in/alireza-oraee-0a45141b3/';
+const contactProfiles = [
+  { label: 'LinkedIn', href: linkedInUrl },
+  { label: 'Telegram', href: 'https://t.me/ALIJVY', handle: '@ALIJVY' },
+  { label: 'Instagram', href: 'https://www.instagram.com/ALIJVY/', handle: '@ALIJVY' },
+];
 const musicChannelUrl = 'https://youtube.com/@itsjvvy';
 const narrationSamples = ['DbxUVbCgJ9y', 'DR1h6-mDPVu', 'DRSUPdREU5W'].map(id => `https://www.instagram.com/reel/${id}/`);
 const onCameraSamples = ['DP8NbPxjVT8', 'DPn42RHDPWU', 'DeHHnO3jUvX', 'DcO0VhrtAq_', 'DbxgKEKtvDU', 'Da4TLVEMgQR', 'DaSXctFxoLT', 'Da2OxUeJJEU', 'DYuBGMyocc7', 'DVOvi5-iE7c', 'DZDUbD_IEph'].map(id => `https://www.instagram.com/${id === 'DeHHnO3jUvX' ? 'p' : 'reel'}/${id}/`);
@@ -22,13 +27,15 @@ const content = {
     eyebrow: 'کریتور چندوجهی — تهران',
     nameTop: 'علیرضا',
     nameBottom: 'اورعی',
-    lead: 'از ایده تا محتوا؛ از محتوا تا توجه، لید و فروش.',
+    lead: 'از ایده و تولید محتوا تا جذب مشتری و پیگیری فروش.',
+    viewWork: 'دیدن نمونه‌کارها',
+    talkProject: 'گفت‌وگو برای همکاری',
     roles: ['استراتژیست خلاق', 'کریتور هوش مصنوعی', 'تولیدکننده محتوا', 'بیت‌پرودیوسر', 'ورزشکار کلیستنیکس'],
     scroll: 'برای ورود به داستان اسکرول کن',
     manifestoNote: 'یک روایت، پنج میدان',
     manifesto: ['مهارت را می‌سازم.', 'بدن را می‌سازم.', 'برند را می‌سازم.'],
     aboutKicker: 'فصل اول / هویت',
-    aboutTitle: 'فقط یک ادیتور نیستم؛ کل مسیر را می‌بینم.',
+    aboutTitle: 'استراتژی، تولید محتوا و اتوماسیون فروش.',
     aboutBody: 'من علیرضا اورعی‌ام، استراتژیست خلاق و تولیدکنندهٔ محتوا. از سال ۱۳۹۶ در حوزهٔ مدیا کار می‌کنم: از سناریو، اجرای جلوی دوربین و نریشن تا عکاسی، فیلم‌برداری، تدوین، طراحی و ساخت موسیقی. برای برندهای B2B و B2C کمپین فروش طراحی و اجرا می‌کنم و مسیر جذب لید تا پیگیری را با CRM و اتوماسیون هوش مصنوعی می‌سازم. به کسب‌وکارهایی که تازه می‌خواهند آنلاین شروع کنند هم در انتخاب مسیر محتوا و جذب اولین مشتری‌ها مشاوره می‌دهم.',
     pillars: [
       ['CREATOR', 'ایده، تصویر، صدا و اجرا'],
@@ -36,7 +43,7 @@ const content = {
       ['ATHLETE', 'قدرت، کنترل و انضباط'],
     ],
     facts: [
-      ['۳۶۰°', 'فرایند خلاق'],
+      ['۱۳۹۶', 'شروع فعالیت در حوزهٔ مدیا'],
       ['B2B / B2C', 'تجربه بازار'],
       ['۰۴+', 'سال تمرین جدی'],
     ],
@@ -51,7 +58,7 @@ const content = {
     workKicker: 'فصل سوم / کارهای منتخب',
     workTitle: 'زیبا، اما متصل به هدف.',
     workIntro: 'هر خروجی باید بخشی از یک سیستم بزرگ‌تر باشد؛ از Hook تا CTA و از ورودی تا پیگیری.',
-    portfolioLabel: 'آرشیو نمونه‌کارها / ۱۲ دسته',
+    portfolioLabel: 'آرشیو نمونه‌کارها / ۱۰ دسته',
     portfolioTitle: 'نمونه‌کارها را بر اساس تخصص ببین.',
     portfolioNote: 'طراحی‌ها را مستقیم در آرشیو ببینید؛ نمونه‌های اجرا و نریشن به پست‌های اصلی اینستاگرام پیوند دارند.',
     portfolioReady: 'هنوز نمونه‌ای در این دسته منتشر نشده است.',
@@ -67,14 +74,19 @@ const content = {
       ['نمونه‌کار بنر و بیلبورد', 'OUTDOOR / OOH'],
       ['نمونه‌کار دیالوگ و Voice-over', 'VOICE / NARRATION'],
       ['نمونه‌کار اجرا جلوی دوربین', 'ON-CAMERA'],
-      ['نمونه‌کار دستیار هوش مصنوعی', 'AI AGENT'],
-      ['نمونه‌کار سیستم فروش و پیگیری CRM', 'CRM / FOLLOW-UP'],
       ['نمونه‌کار آهنگسازی', 'MUSIC PRODUCTION'],
     ],
+    systemsKicker: 'پروژه‌های فنی',
+    systemsTitle: 'اتوماسیون فروش و دستیارهای هوشمند',
+    systemsIntro: 'دو سیستمی که ساخته‌ام و یک پروژه که هنوز در حال توسعه است.',
+    systemsLink: 'ببین چطور فرایند فروش را خودکار کردم',
+    campaignLabel: 'نمونهٔ کمپین',
+    campaignTitle: 'کمپین تعویض کولر آقای تأسیسات',
+    campaignBody: 'برای این کمپین، ایده و تیزرهای اینستاگرام را به مسیر ثبت درخواست وصل کردم. مخاطب با کامنت «۲۰» اطلاعات طرح را در دایرکت می‌گرفت و می‌توانست درخواستش را برای پیگیری تیم فروش ثبت کند.',
     projects: [
-      ['01', 'سیستم محتوا و فروش', 'آقای تأسیسات', 'طراحی جریان یکپارچه محتوا، فرم، پاک‌سازی لید، پرونده مشتری و توزیع ساخت‌یافته میان تیم فروش.', ['CONTENT SYSTEM', 'CRM', 'LEAD FLOW']],
-      ['02', 'کمپین تعویض کولر', 'CREATIVE → CONVERSION', 'ایده کمپین، تیزر، کاروسل، لندینگ چهارمرحله‌ای و اتصال ورودی به فرایند پیگیری فروش.', ['CAMPAIGN', 'LANDING', 'CTA']],
-      ['03', 'دستیار فروش هوش مصنوعی', 'R&D', 'طراحی جریان پاسخ‌گویی هوشمند دایرکت برای قیمت، انتخاب محصول، شرایط اقساط و تحویل لید به انسان.', ['AI CREATOR', 'AUTOMATION', 'R&D']],
+      ['01', 'سیستم خودکار جذب و پیگیری مشتری', 'طراحی و پیاده‌سازی', 'سیستمی ساختم که شماره تماس و اطلاعاتی را که مشتری در تلگرام یا اینستاگرام وارد می‌کند، خودکار در Google Sheets ثبت می‌کند. به‌محض ثبت درخواست، کارشناس فروش تلفنی اعلان می‌گیرد تا با مشتری تماس بگیرد و پیگیری را انجام دهد. این‌طوری درخواست‌های هر دو کانال در یک جا ثبت می‌شوند و فروشنده لازم نیست برای پیداکردنشان پیام‌ها را بگردد.', ['TELEGRAM', 'INSTAGRAM', 'GOOGLE SHEETS']],
+      ['02', 'دستیار فروش هوش مصنوعی در تلگرام', 'طراحی و ساخت ربات', 'یک ربات تلگرامی ساختم که محصولات را معرفی می‌کند و به مشتری در مرحلهٔ انتخاب و خرید راهنمایی می‌دهد. مشتری می‌تواند قبل از صحبت با فروشنده، اطلاعات اولیهٔ محصول را از داخل همان گفت‌وگو بگیرد.', ['TELEGRAM BOT', 'AI ASSISTANT', 'PRODUCT GUIDANCE']],
+      ['03', 'Account Boost', 'در حال توسعه', 'روی پروژهٔ Account Boost برای فروش اکانت‌های دیجیتال کار می‌کنم. تمرکز فعلی پروژه روی ساخت مسیر فروش این محصولات است.', ['DIGITAL PRODUCTS', 'E-COMMERCE']],
     ],
     athleteKicker: 'فصل چهارم / بدن',
     athleteTitle: 'کنترل بدن، تمرین کنترل ذهن است.',
@@ -93,8 +105,8 @@ const content = {
     aiBody: 'هوش مصنوعی را به‌عنوان یک همکار خلاق برای ایده، تصویر و سیستم تجربه می‌کنم؛ موسیقی را هم با FL Studio به فضای روایت اضافه می‌کنم. این بخش با پروژه‌های آینده رشد خواهد کرد.',
     contactKicker: 'آخرین فصل / شروع بعدی',
     contactTitle: 'بیایید چیزی بسازیم که دیده شود و اثر بگذارد.',
-    contactBody: 'برای همکاری در استراتژی محتوا، تولید ویدیو، کمپین، سیستم‌های محتوا و پروژه‌های خلاق آماده‌ام.',
-    linksNote: 'برای همکاری یا دیدن سوابق بیشتر، در لینکدین پیام بدهید.',
+    contactBody: 'برای همکاری پروژه‌ای و ریموت در استراتژی محتوا، تولید ویدیو، کمپین و اتوماسیون فروش آماده‌ام.',
+    linksNote: 'برای مشاوره، اطلاعات بیشتر یا دیدن نمونه‌هایی که اینجا منتشر نشده‌اند، در تلگرام یا اینستاگرام پیام بدهید. لینکدین هم برای ارتباط کاری در دسترس است.',
     soundOn: 'صدا روشن',
     soundOff: 'صدا خاموش',
     footer: 'ساخته‌شده در تقاطع خلاقیت، عملکرد و تکنولوژی.',
@@ -112,13 +124,15 @@ const content = {
     eyebrow: 'MULTIDISCIPLINARY CREATOR — TEHRAN',
     nameTop: 'ALI',
     nameBottom: 'OREI',
-    lead: 'From ideas to content. From content to attention, leads, and sales.',
+    lead: 'I create content and build the systems that turn inquiries into sales follow-up.',
+    viewWork: 'Explore my work',
+    talkProject: 'Let’s work together',
     roles: ['Creative Strategist', 'AI Creator', 'Content Creator', 'Beat Producer', 'Calisthenics Athlete'],
     scroll: 'SCROLL TO ENTER THE STORY',
     manifestoNote: 'ONE STORY, FIVE ARENAS',
     manifesto: ['BUILD SKILLS.', 'BUILD BODY.', 'BUILD BRAND.'],
     aboutKicker: 'CHAPTER ONE / IDENTITY',
-    aboutTitle: 'I am not just an editor. I see the entire path.',
+    aboutTitle: 'Creative strategy, production, and sales automation.',
     aboutBody: "I’m Alireza Oraee, a creative strategist and multidisciplinary creator. I’ve worked in media for nearly a decade, across scriptwriting, on-camera presentation, voiceover, photography, video production, design, and music production. I plan and run sales campaigns for B2B and B2C brands and build lead capture and follow-up workflows with CRM and AI automation. I also advise businesses on getting started online, from their first content to reaching their first customers.",
     pillars: [
       ['CREATOR', 'Ideas, images, sound, and performance'],
@@ -126,7 +140,7 @@ const content = {
       ['ATHLETE', 'Strength, control, and discipline'],
     ],
     facts: [
-      ['360°', 'Creative process'],
+      ['2017–18', 'Started working in media'],
       ['B2B / B2C', 'Market experience'],
       ['04+', 'Years of serious training'],
     ],
@@ -141,7 +155,7 @@ const content = {
     workKicker: 'CHAPTER THREE / SELECTED WORK',
     workTitle: 'Beautiful, but connected to a goal.',
     workIntro: 'Every output should be part of a larger system—from hook to CTA, and from incoming lead to follow-up.',
-    portfolioLabel: 'PORTFOLIO ARCHIVE / 12 CATEGORIES',
+    portfolioLabel: 'PORTFOLIO ARCHIVE / 10 CATEGORIES',
     portfolioTitle: 'Explore the work by discipline.',
     portfolioNote: 'Explore the design gallery here. Performance and voice-over samples link to the original Instagram posts.',
     portfolioReady: 'No samples are published in this category yet.',
@@ -157,14 +171,19 @@ const content = {
       ['Billboard & Banner Design', 'OUTDOOR / OOH'],
       ['Voice-over & Dialogue', 'VOICE / NARRATION'],
       ['On-camera Performance', 'CAMERA / TALENT'],
-      ['AI Agent Development', 'AI / AUTOMATION'],
-      ['Sales & CRM Systems', 'CRM / FOLLOW-UP'],
       ['Music Production', 'MUSIC / BEAT'],
     ],
+    systemsKicker: 'TECHNICAL PROJECTS',
+    systemsTitle: 'Sales automation & AI assistants',
+    systemsIntro: 'Two systems I’ve built and one project still in development.',
+    systemsLink: 'See how I automated sales follow-up',
+    campaignLabel: 'CAMPAIGN EXAMPLE',
+    campaignTitle: 'Mr. Taasisat air-cooler trade-in campaign',
+    campaignBody: 'I connected the campaign’s Instagram videos to a sign-up flow. People who commented “20” received the offer details by DM and could submit a request for the sales team to follow up.',
     projects: [
-      ['01', 'CONTENT & SALES SYSTEM', 'MR. TAASISAT', 'An integrated content, form, lead-cleaning, customer-record, and sales-distribution workflow.', ['CONTENT SYSTEM', 'CRM', 'LEAD FLOW']],
-      ['02', 'AIR-COOLER EXCHANGE CAMPAIGN', 'CREATIVE → CONVERSION', 'Campaign idea, teasers, carousel, four-step landing flow, and structured sales follow-up.', ['CAMPAIGN', 'LANDING', 'CTA']],
-      ['03', 'AI SALES ASSISTANT', 'R&D', 'A conversational direct-message flow for pricing, product guidance, installments, and human handoff.', ['AI CREATOR', 'AUTOMATION', 'R&D']],
+      ['01', 'Automated lead capture & follow-up', 'DESIGNED AND BUILT', 'I built a workflow that saves phone numbers and other details customers submit on Telegram or Instagram to Google Sheets. When a new inquiry is recorded, a sales rep gets a notification and follows up by phone. Both channels feed one list, so reps don’t have to search through separate inboxes.', ['TELEGRAM', 'INSTAGRAM', 'GOOGLE SHEETS']],
+      ['02', 'Telegram AI sales assistant', 'BOT DESIGN AND DEVELOPMENT', 'I built a Telegram bot that introduces products and guides customers as they decide what to buy. They can get initial product information in the chat before speaking with a sales rep.', ['TELEGRAM BOT', 'AI ASSISTANT', 'PRODUCT GUIDANCE']],
+      ['03', 'Account Boost', 'IN DEVELOPMENT', 'I’m developing Account Boost, a project for selling digital accounts. The current focus is building the sales flow for these products.', ['DIGITAL PRODUCTS', 'E-COMMERCE']],
     ],
     athleteKicker: 'CHAPTER FOUR / BODY',
     athleteTitle: 'Body control, practice for mind control.',
@@ -183,8 +202,8 @@ const content = {
     aiBody: 'I explore AI as a creative collaborator for ideas, imagery, and systems—and use FL Studio to bring sound into the story. This space will grow with future experiments.',
     contactKicker: 'FINAL CHAPTER / THE NEXT START',
     contactTitle: "Let's build something people notice—and remember.",
-    contactBody: 'Open to collaborations in content strategy, video production, campaigns, content systems, and ambitious creative work.',
-    linksNote: 'For projects and collaborations, get in touch on LinkedIn.',
+    contactBody: 'Available for remote freelance projects in content strategy, video production, campaigns, and sales automation.',
+    linksNote: 'Message me on Telegram or Instagram for a consultation, more details, or work samples that aren’t published here. You can also connect with me on LinkedIn.',
     soundOn: 'SOUND ON',
     soundOff: 'SOUND OFF',
     footer: 'Built at the intersection of creativity, performance, and technology.',
@@ -275,7 +294,7 @@ export default function Home() {
     let scrollFrame = 0;
     const goToGallery = () => {
       const hash = window.location.hash;
-      if (hash !== '#work' && hash !== '#logo-design') return;
+      if (!['#work', '#logo-design', '#sales-systems', '#contact'].includes(hash)) return;
       setEntered(true);
       if (hash === '#logo-design') setOpenPortfolio(open => open.includes(2) ? open : [...open, 2]);
       window.cancelAnimationFrame(scrollFrame);
@@ -421,8 +440,9 @@ export default function Home() {
         <p>{t.loading}</p>
         <div className="intro-mark">AO<span>®</span></div>
         <button type="button" onClick={() => setEntered(true)} tabIndex={entered ? -1 : 0}>
-          <span>{t.enter}</span><i>↙</i>
+          <span>{t.enter}</span><i aria-hidden="true">↙</i>
         </button>
+        <a className="intro-work-link" href="#work" tabIndex={entered ? -1 : 0}>{t.viewWork}</a>
       </div>
 
       <header className="topbar">
@@ -446,6 +466,10 @@ export default function Home() {
           <p className="eyebrow">{t.eyebrow}</p>
           <p className="hero-lead">{t.lead}</p>
           <div className="hero-roles">{t.roles.map((role) => <span key={role}>{role}</span>)}</div>
+          <div className="hero-links">
+            <a href="#work">{t.viewWork}<span aria-hidden="true">↓</span></a>
+            <a href="#contact">{t.talkProject}<span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div className="hero-title" aria-label={`${t.nameTop} ${t.nameBottom}`}>
           <div className="hero-line-wrap"><h1 className="hero-line">{t.nameTop}</h1></div>
@@ -514,6 +538,7 @@ export default function Home() {
           <p className="section-kicker reveal">{t.workKicker}</p>
           <h2 className="section-title reveal">{t.workTitle}</h2>
           <p className="body-copy reveal">{t.workIntro}</p>
+          <a className="systems-jump reveal" href="#sales-systems">{t.systemsLink} <span aria-hidden="true">↓</span></a>
         </div>
         <section className="portfolio-browser reveal" aria-label={t.portfolioLabel}>
           <header className="portfolio-browser-head">
@@ -523,7 +548,7 @@ export default function Home() {
           <div className="portfolio-index">
             {t.portfolioCategories.map(([title, code], index) => {
               const isOpen = openPortfolio.includes(index);
-              const rowId = index === 2 ? 'logo-design' : `portfolio-category-${index + 1}`;
+              const rowId = index === 2 ? 'logo-design' : index === 9 ? 'portfolio-category-12' : `portfolio-category-${index + 1}`;
               const triggerId = `${rowId}-trigger`;
               const panelId = `${rowId}-panel`;
               const samples = index === 7 ? narrationSamples : index === 8 ? onCameraSamples : [];
@@ -584,7 +609,7 @@ export default function Home() {
                         ))}
                       </div>
                     )}
-                    {isOpen && index === 11 && (
+                    {isOpen && index === 9 && (
                       <ul className="portfolio-sample-list">
                         <li><a href={musicChannelUrl} target="_blank" rel="noopener noreferrer">
                           <strong>{isFa ? 'بیت‌های JVVY در یوتیوب' : 'JVVY Beats on YouTube'}</strong>
@@ -592,7 +617,7 @@ export default function Home() {
                         </a></li>
                       </ul>
                     )}
-                    {isOpen && index !== 0 && index !== 1 && index !== 11 && (designs.length > 0 ? (
+                    {isOpen && index !== 0 && index !== 1 && index !== 9 && (designs.length > 0 ? (
                       <div className="portfolio-design-grid">
                         {designs.map((project) => (
                           <article className="portfolio-design-card" key={project.en}>
@@ -644,15 +669,28 @@ export default function Home() {
             {designImage && <img src={designImage.src} alt={designImage.label} />}
           </div>
         </dialog>
-        <div className="project-grid">
-          {t.projects.map(([number, title, client, body, tags]) => (
-            <article className="project-card reveal" key={number}>
-              <div className="project-top"><span>{number}</span><i>↗</i></div>
-              <p>{client}</p><h3>{title}</h3><p className="project-body">{body}</p>
-              <div className="tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-            </article>
-          ))}
-        </div>
+        <section className="sales-systems" id="sales-systems" aria-labelledby="sales-systems-title">
+          <div className="systems-heading reveal">
+            <p className="section-kicker">{t.systemsKicker}</p>
+            <h3 id="sales-systems-title">{t.systemsTitle}</h3>
+            <p className="body-copy">{t.systemsIntro}</p>
+          </div>
+          <div className="project-grid">
+            {t.projects.map(([number, title, status, body, tags]) => (
+              <article className="project-card reveal" key={number}>
+                <div className="project-top"><span>{number}</span><span className="project-status" data-ongoing={number === '03'}>{status}</span></div>
+                <h4>{title}</h4>
+                <p className="project-body">{body}</p>
+                <div className="tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+              </article>
+            ))}
+          </div>
+          <article className="campaign-note reveal">
+            <p>{t.campaignLabel}</p>
+            <h4>{t.campaignTitle}</h4>
+            <p>{t.campaignBody}</p>
+          </article>
+        </section>
       </section>
 
       <section className="athlete-scroll" id="athlete">
@@ -715,7 +753,13 @@ export default function Home() {
           <p className="body-copy reveal">{t.contactBody}</p>
           <p className="links-note reveal">{t.linksNote}</p>
           <div className="network-list reveal">
-            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer"><i>01</i>LINKEDIN<b aria-hidden="true">↗</b></a>
+            {contactProfiles.map(({ label, href, handle }, index) => (
+              <a href={href} key={href} target="_blank" rel="noopener noreferrer">
+                <i aria-hidden="true">{String(index + 1).padStart(2, '0')}</i>
+                <span className="network-name">{label} {handle && <small>{handle}</small>}</span>
+                <b aria-hidden="true">↗</b>
+              </a>
+            ))}
           </div>
         </div>
       </section>

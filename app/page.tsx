@@ -212,6 +212,7 @@ const designProjects = [
 const bannerProjects = [
   { en: 'Kardeş Yadak', fa: 'کاردش یدک', typeEn: 'Automotive parts banner', typeFa: 'بنر لوازم یدکی', images: [{ src: new URL('./portfolio-kardes-banner.webp', import.meta.url).href, en: 'Kardeş Yadak banner', fa: 'بنر کاردش یدک' }] },
   { en: 'Kaya Yadak', fa: 'کایا یدک', typeEn: 'Automotive parts banner', typeFa: 'بنر لوازم یدکی', images: [{ src: new URL('./portfolio-kaya-banner.webp', import.meta.url).href, en: 'Kaya Yadak banner', fa: 'بنر کایا یدک' }] },
+  { en: 'Mr. Taasisat | Airomax', fa: 'آقای تأسیسات | ایرومکس', typeEn: 'Evaporative cooler trade-in billboard', typeFa: 'بنر کمپین تعویض کولر آبی', images: [{ src: new URL('./portfolio-airomax-billboard.webp', import.meta.url).href, en: 'Airomax trade-in banner', fa: 'بنر طرح تعویض کولر ایرومکس' }]},
 ];
 
 const performanceClips = [

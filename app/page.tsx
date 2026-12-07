@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WebGLScene from './WebGLScene';
 
 const linkedInUrl = 'https://www.linkedin.com/in/alireza-oraee-0a45141b3/';
+const musicChannelUrl = 'https://youtube.com/@itsjvvy';
 const narrationSamples = ['DbxUVbCgJ9y', 'DR1h6-mDPVu', 'DRSUPdREU5W'].map(id => `https://www.instagram.com/reel/${id}/`);
 const onCameraSamples = ['DP8NbPxjVT8', 'DPn42RHDPWU', 'DeHHnO3jUvX', 'DcO0VhrtAq_', 'DbxgKEKtvDU', 'Da4TLVEMgQR', 'DaSXctFxoLT', 'Da2OxUeJJEU', 'DYuBGMyocc7', 'DVOvi5-iE7c', 'DZDUbD_IEph'].map(id => `https://www.instagram.com/${id === 'DeHHnO3jUvX' ? 'p' : 'reel'}/${id}/`);
 
@@ -208,7 +209,17 @@ const designProjects = [
   { en: 'Mitrawin', fa: 'میتراوین', typeEn: 'Promotional poster', typeFa: 'پوستر تبلیغاتی', images: [{ src: new URL('./portfolio-mitrawin-poster.webp', import.meta.url).href, en: 'Mitrawin poster', fa: 'پوستر میتراوین' }] },
   { en: 'Evolve learning series', fa: 'مجموعهٔ آموزشی Evolve', typeEn: 'Social media covers', typeFa: 'کاورهای آموزشی شبکه‌های اجتماعی', images: [{ src: new URL('./portfolio-evolve-social.webp', import.meta.url).href, en: 'Selected social covers', fa: 'کاورهای منتخب' }] },
   { en: 'Arvan Travel', fa: 'آروان تراول', typeEn: 'Branded passport cover', typeFa: 'طرح چاپی جلد پاسپورت', images: [{ src: new URL('./portfolio-arvan-passport-cover.webp', import.meta.url).href, en: 'Passport cover artwork', fa: 'طرح جلد پاسپورت' }] },
+  { en: 'Arvan Travel | Nowruz campaign', fa: 'آروان تراول | کمپین نوروز ۱۴۰۴', typeEn: 'Archived travel campaign graphics', typeFa: 'طراحی گرافیک کمپین گردشگری، نمونهٔ آرشیوی', images: [
+    { src: new URL('./portfolio-arvan-nowruz-dubai.webp', import.meta.url).href, en: 'Dubai tour graphic', fa: 'طرح تور دبی' },
+    { src: new URL('./portfolio-arvan-nowruz-istanbul.webp', import.meta.url).href, en: 'Istanbul tour graphic', fa: 'طرح تور استانبول' },
+    { src: new URL('./portfolio-arvan-nowruz-antalya.webp', import.meta.url).href, en: 'Antalya tour graphic', fa: 'طرح تور آنتالیا' },
+  ] },
 ];
+const packageProjects = [
+  { en: 'San Sobin', fa: 'سان سوبین', typeEn: 'Instant drink box design', typeFa: 'طراحی جعبهٔ شربت خاکشیر', images: [{ src: new URL('./portfolio-package-sansobin.webp', import.meta.url).href, en: 'Flixweed drink packaging artwork', fa: 'طرح بسته‌بندی شربت خاکشیر' }] },
+  { en: 'Gold Land', fa: 'گلد لند', typeEn: 'Brake pad box design', typeFa: 'طراحی جعبهٔ لنت ترمز', images: [{ src: new URL('./portfolio-package-goldland.webp', import.meta.url).href, en: 'Brake pad packaging artwork', fa: 'طرح بسته‌بندی لنت ترمز' }] },
+];
+
 const bannerProjects = [
   { en: 'Kardeş Yadak', fa: 'کاردش یدک', typeEn: 'Automotive parts banner', typeFa: 'بنر لوازم یدکی', images: [{ src: new URL('./portfolio-kardes-banner.webp', import.meta.url).href, en: 'Kardeş Yadak banner', fa: 'بنر کاردش یدک' }] },
   { en: 'Kaya Yadak', fa: 'کایا یدک', typeEn: 'Automotive parts banner', typeFa: 'بنر لوازم یدکی', images: [{ src: new URL('./portfolio-kaya-banner.webp', import.meta.url).href, en: 'Kaya Yadak banner', fa: 'بنر کایا یدک' }] },
@@ -220,6 +231,8 @@ const performanceClips = [
   { src: new URL('./portfolio-performance-2.mp4', import.meta.url).href, poster: new URL('./portfolio-performance-2.webp', import.meta.url).href, fa: 'اجرای جلوی دوربین، گفتار مستقیم', en: 'Direct-to-camera performance' },
   { src: new URL('./portfolio-performance-3.mp4', import.meta.url).href, poster: new URL('./portfolio-performance-3.webp', import.meta.url).href, fa: 'اجرای جلوی دوربین، سفر شمال', en: 'On-camera performance about a trip to northern Iran' },
   { src: new URL('./portfolio-performance-4.mp4', import.meta.url).href, poster: new URL('./portfolio-performance-4.webp', import.meta.url).href, fa: 'اجرای جلوی دوربین، تیزر کوتاه', en: 'On-camera performance in a short promo' },
+  { src: new URL('./portfolio-performance-5.mp4', import.meta.url).href, poster: new URL('./portfolio-performance-5.webp', import.meta.url).href, fa: 'اجرای جلوی دوربین در فضای باز', en: 'Outdoor on-camera performance' },
+  { src: new URL('./portfolio-performance-6.mp4', import.meta.url).href, poster: new URL('./portfolio-performance-6.webp', import.meta.url).href, fa: 'اجرای جلوی دوربین برای معرفی محصول', en: 'On-camera product presentation' },
 ];
 
 const productionClips = [
@@ -516,7 +529,7 @@ export default function Home() {
               const samples = index === 7 ? narrationSamples : index === 8 ? onCameraSamples : [];
               const designs = index === 2 ? designProjects.slice(0, 4)
                 : index === 3 ? [designProjects[1], designProjects[2]]
-                : index === 4 ? designProjects.slice(4) : index === 6 ? bannerProjects : [];
+                : index === 4 ? designProjects.slice(4) : index === 5 ? packageProjects : index === 6 ? bannerProjects : [];
 
               return (
                 <div className="portfolio-accordion-item" id={rowId} key={code}>
@@ -571,7 +584,15 @@ export default function Home() {
                         ))}
                       </div>
                     )}
-                    {isOpen && index !== 0 && index !== 1 && (designs.length > 0 ? (
+                    {isOpen && index === 11 && (
+                      <ul className="portfolio-sample-list">
+                        <li><a href={musicChannelUrl} target="_blank" rel="noopener noreferrer">
+                          <strong>{isFa ? 'بیت‌های JVVY در یوتیوب' : 'JVVY Beats on YouTube'}</strong>
+                          <span dir="ltr">@itsjvvy ↗</span>
+                        </a></li>
+                      </ul>
+                    )}
+                    {isOpen && index !== 0 && index !== 1 && index !== 11 && (designs.length > 0 ? (
                       <div className="portfolio-design-grid">
                         {designs.map((project) => (
                           <article className="portfolio-design-card" key={project.en}>

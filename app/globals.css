@@ -316,3 +316,7 @@ footer .monogram { justify-self: start; color: var(--paper); }[dir='rtl'] footer
 .portfolio-video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; }
 .portfolio-video-card { margin: 0; }
 .portfolio-video-card video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: min(65svh, 510px); background: #070707; object-fit: contain; }
+
+.portfolio-audio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr)); gap: 12px; margin-block-end: 14px; }
+.portfolio-audio-card { margin: 0; }
+.portfolio-audio-card audio { width: 100%; display: block; }

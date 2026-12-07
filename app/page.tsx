@@ -229,9 +229,16 @@ const productionClips = [
   { src: new URL('./portfolio-production-5.mp4', import.meta.url).href, poster: new URL('./portfolio-production-5.webp', import.meta.url).href, fa: 'امیر و سام | تیزر رستوران', en: 'Amir & Sam | Restaurant promo' },
 ];
 
-function pauseOtherPortfolioVideos(current: HTMLVideoElement) {
-  document.querySelectorAll<HTMLVideoElement>('video[data-portfolio-video]').forEach(video => {
-    if (video !== current) video.pause();
+const originalNarrations = [
+  { src: new URL('./portfolio-narration-1.mp3', import.meta.url).href, duration: '0:52' },
+  { src: new URL('./portfolio-narration-2.mp3', import.meta.url).href, duration: '0:52' },
+  { src: new URL('./portfolio-narration-3.mp3', import.meta.url).href, duration: '0:52' },
+  { src: new URL('./portfolio-narration-4.mp3', import.meta.url).href, duration: '1:05' },
+];
+
+function pauseOtherPortfolioMedia(current: HTMLMediaElement) {
+  document.querySelectorAll<HTMLMediaElement>('[data-portfolio-media]').forEach(media => {
+    if (media !== current) media.pause();
   });
 }
 
@@ -529,6 +536,23 @@ export default function Home() {
                     </button>
                   </h4>
                   <div className="portfolio-accordion-panel" id={panelId} aria-labelledby={triggerId} hidden={!isOpen}>
+                    {isOpen && index === 7 && (
+                      <div className="portfolio-audio-grid">
+                        {originalNarrations.map((track, i) => {
+                          const name = isFa ? `نمونهٔ صوتی ${i + 1}` : `Voice-over sample ${i + 1}`;
+                          return (
+                            <figure className="portfolio-design-card portfolio-audio-card" key={track.src}>
+                              <figcaption>
+                                <h5>{name}</h5>
+                                <p>{isFa ? 'نریشن: علیرضا اورعی' : 'Voice-over by Alireza Oraee'} <span dir="ltr">· {track.duration}</span></p>
+                              </figcaption>
+                              <audio src={track.src} controls preload="none" data-portfolio-media aria-label={name}
+                                onPlay={event => pauseOtherPortfolioMedia(event.currentTarget)} />
+                            </figure>
+                          );
+                        })}
+                      </div>
+                    )}
                     {isOpen && index === 8 && (
                       <a className="performance-jump" href="#athlete">{isFa ? 'تماشای ویدیوها در اسلایدر پایین' : 'Watch the videos in the slider below'} ↓</a>
                     )}
@@ -540,8 +564,8 @@ export default function Home() {
                               <h5>{isFa ? clip.fa : clip.en}</h5>
                               <p>{isFa ? 'تصویربرداری و تدوین: علیرضا اورعی' : 'Filmed and edited by Alireza Oraee'}</p>
                             </figcaption>
-                            <video src={clip.src} poster={clip.poster} controls playsInline preload="none" data-portfolio-video
-                              aria-label={isFa ? clip.fa : clip.en} onPlay={event => pauseOtherPortfolioVideos(event.currentTarget)} />
+                            <video src={clip.src} poster={clip.poster} controls playsInline preload="none" data-portfolio-media
+                              aria-label={isFa ? clip.fa : clip.en} onPlay={event => pauseOtherPortfolioMedia(event.currentTarget)} />
                           </figure>
                         ))}
                       </div>
@@ -619,8 +643,8 @@ export default function Home() {
           <div className="athlete-track">
             {performanceClips.map((clip, index) => (
               <figure className="athlete-clip" key={clip.src}>
-                <video src={clip.src} poster={clip.poster} controls playsInline preload="none" data-portfolio-video
-                  aria-label={isFa ? clip.fa : clip.en} onPlay={event => pauseOtherPortfolioVideos(event.currentTarget)} />
+                <video src={clip.src} poster={clip.poster} controls playsInline preload="none" data-portfolio-media
+                  aria-label={isFa ? clip.fa : clip.en} onPlay={event => pauseOtherPortfolioMedia(event.currentTarget)} />
                 <figcaption><span>0{index + 1}</span>{isFa ? clip.fa : clip.en}</figcaption>
               </figure>
             ))}

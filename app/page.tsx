@@ -213,7 +213,7 @@ export default function Home() {
   const [language, setLanguage] = useState<'fa' | 'en'>('fa');
   const [entered, setEntered] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
-  const [activePortfolio, setActivePortfolio] = useState(0);
+  const [openPortfolio, setOpenPortfolio] = useState<number[]>([]);
   const [designImage, setDesignImage] = useState<{ src: string; label: string } | null>(null);
   const designDialog = useRef<HTMLDialogElement>(null);
 
@@ -223,7 +223,7 @@ export default function Home() {
       const hash = window.location.hash;
       if (hash !== '#work' && hash !== '#logo-design') return;
       setEntered(true);
-      if (hash === '#logo-design') setActivePortfolio(2);
+      if (hash === '#logo-design') setOpenPortfolio(open => open.includes(2) ? open : [...open, 2]);
       window.cancelAnimationFrame(scrollFrame);
       scrollFrame = window.requestAnimationFrame(() => {
         document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant', block: 'start' });
@@ -241,11 +241,6 @@ export default function Home() {
   const soundRef = useRef<import('howler').Howl | null>(null);
   const isFa = language === 'fa';
   const t = content[language];
-  const activeSamples = activePortfolio === 7 ? narrationSamples : activePortfolio === 8 ? onCameraSamples : [];
-  const activeDesigns = activePortfolio === 2 ? designProjects.slice(0, 4)
-    : activePortfolio === 3 ? [designProjects[1], designProjects[2]]
-    : activePortfolio === 4 ? designProjects.slice(4) : [];
-
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = isFa ? 'rtl' : 'ltr';
@@ -471,65 +466,74 @@ export default function Home() {
             <p>{t.portfolioNote}</p>
           </header>
           <div className="portfolio-index">
-            {t.portfolioCategories.map(([title, code], index) => (
-              <button
-                type="button"
-                className={activePortfolio === index ? 'is-active' : ''}
-                aria-pressed={activePortfolio === index}
-                onClick={() => setActivePortfolio(index)}
-                key={code}
-              >
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <span><strong>{title}</strong><small>{code}</small></span>
-                <i>↗</i>
-              </button>
-            ))}
-          </div>
-          <div className="portfolio-preview" id="logo-design" aria-live="polite">
-            <div className="portfolio-preview-copy">
-              <span>{String(activePortfolio + 1).padStart(2, '0')} / 12</span>
-              <h4>{t.portfolioCategories[activePortfolio][0]}</h4>
-              {activeSamples.length === 0 && activeDesigns.length === 0 && <p>{t.portfolioReady}</p>}
-            </div>
-            {activeDesigns.length > 0 ? (
-              <div className="portfolio-design-grid">
-                {activeDesigns.map((project) => (
-                  <article className="portfolio-design-card" key={project.en}>
-                    <h5>{isFa ? project.fa : project.en}</h5>
-                    <p>{isFa ? project.typeFa : project.typeEn}</p>
-                    <div className="portfolio-design-images">
-                      {project.images.map((item) => {
-                        const label = isFa ? item.fa : item.en;
-                        return (
-                          <button type="button" className="portfolio-design-open" key={item.src} onClick={() => {
-                            setDesignImage({ src: item.src, label });
-                            designDialog.current?.showModal();
-                          }} aria-label={isFa ? `نمایش تصویر کامل: ${label}` : `View full image: ${label}`}>
-                            <img src={item.src} alt={label} loading="lazy" decoding="async" />
-                            <span>{label} ↗</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            ) : activeSamples.length > 0 ? (
-              <ol className="portfolio-sample-list">
-                {activeSamples.map((url, index) => (
-                  <li key={url}>
-                    <a href={url} target="_blank" rel="noopener noreferrer">
-                      <strong>{t.sampleLabel} {String(index + 1).padStart(2, '0')}</strong>
-                      <span>{t.samplePlatform}</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            ) : <div className="portfolio-preview-frame" aria-hidden="true">
-              <span>{t.portfolioCategories[activePortfolio][1]}</span>
-              <b>{String(activePortfolio + 1).padStart(2, '0')}</b>
-              <i>＋</i>
-            </div>}
+            {t.portfolioCategories.map(([title, code], index) => {
+              const isOpen = openPortfolio.includes(index);
+              const rowId = index === 2 ? 'logo-design' : `portfolio-category-${index + 1}`;
+              const triggerId = `${rowId}-trigger`;
+              const panelId = `${rowId}-panel`;
+              const samples = index === 7 ? narrationSamples : index === 8 ? onCameraSamples : [];
+              const designs = index === 2 ? designProjects.slice(0, 4)
+                : index === 3 ? [designProjects[1], designProjects[2]]
+                : index === 4 ? designProjects.slice(4) : [];
+
+              return (
+                <div className="portfolio-accordion-item" id={rowId} key={code}>
+                  <h4 className="portfolio-accordion-heading">
+                    <button
+                      id={triggerId}
+                      type="button"
+                      className={`portfolio-toggle${isOpen ? ' is-active' : ''}`}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenPortfolio(open => open.includes(index)
+                        ? open.filter(item => item !== index)
+                        : [...open, index])}
+                    >
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      <span><strong>{title}</strong><small>{code}</small></span>
+                      <span className="portfolio-toggle-icon" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                    </button>
+                  </h4>
+                  <div className="portfolio-accordion-panel" id={panelId} aria-labelledby={triggerId} hidden={!isOpen}>
+                    {isOpen && (designs.length > 0 ? (
+                      <div className="portfolio-design-grid">
+                        {designs.map((project) => (
+                          <article className="portfolio-design-card" key={project.en}>
+                            <h5>{isFa ? project.fa : project.en}</h5>
+                            <p>{isFa ? project.typeFa : project.typeEn}</p>
+                            <div className="portfolio-design-images">
+                              {project.images.map((item) => {
+                                const label = isFa ? item.fa : item.en;
+                                return (
+                                  <button type="button" className="portfolio-design-open" key={item.src} onClick={() => {
+                                    setDesignImage({ src: item.src, label });
+                                    designDialog.current?.showModal();
+                                  }} aria-label={isFa ? `نمایش تصویر کامل: ${label}` : `View full image: ${label}`}>
+                                    <img src={item.src} alt={label} loading="lazy" decoding="async" />
+                                    <span>{label} ↗</span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+                    ) : samples.length > 0 ? (
+                      <ol className="portfolio-sample-list">
+                        {samples.map((url, sampleIndex) => (
+                          <li key={url}>
+                            <a href={url} target="_blank" rel="noopener noreferrer">
+                              <strong>{t.sampleLabel} {String(sampleIndex + 1).padStart(2, '0')}</strong>
+                              <span>{t.samplePlatform}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    ) : <p className="portfolio-empty-note">{t.portfolioReady}</p>)}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
         <dialog ref={designDialog} className="portfolio-design-dialog"

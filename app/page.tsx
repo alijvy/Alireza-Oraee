@@ -200,6 +200,11 @@ const designProjects = [
   { en: "Modern", fa: "صنایع لاستیکی مدرن", typeEn: "Product catalog", typeFa: "کاتالوگ محصول", images: [{ src: new URL('./portfolio-modern-cover.webp', import.meta.url).href, en: "Catalog cover", fa: "جلد کاتالوگ" }, { src: new URL('./portfolio-modern-products.webp', import.meta.url).href, en: "Product spread", fa: "صفحهٔ محصولات" }] },
   { en: "A1 Home", fa: "A1 Home", typeEn: "Business card & social graphics", typeFa: "کارت ویزیت و گرافیک شبکه‌های اجتماعی", images: [{ src: new URL('./portfolio-a1-card.webp', import.meta.url).href, en: "Business card mockup", fa: "موکاپ کارت ویزیت" }, { src: new URL('./portfolio-a1-social.webp', import.meta.url).href, en: "Social media covers", fa: "کاورهای شبکه‌های اجتماعی" }] },
   { en: "Travel social graphics", fa: "گرافیک صفحهٔ گردشگری", typeEn: "Social media covers", typeFa: "کاورهای شبکه‌های اجتماعی", images: [{ src: new URL('./portfolio-travel-social.webp', import.meta.url).href, en: "Travel cover series", fa: "مجموعهٔ کاورهای گردشگری" }] },
+  { en: 'Karen Industrial Group', fa: 'گروه صنعتی کارن', typeEn: 'Coating & wrapping catalogue', typeFa: 'طراحی کاتالوگ رنگ و لمینیت', images: [
+    { src: new URL('./portfolio-karen-cover.webp', import.meta.url).href, en: 'Catalogue cover', fa: 'جلد کاتالوگ' },
+    { src: new URL('./portfolio-karen-coating.webp', import.meta.url).href, en: 'Coating spread', fa: 'صفحهٔ رنگ‌آمیزی' },
+    { src: new URL('./portfolio-karen-finishes.webp', import.meta.url).href, en: 'Finishes spread', fa: 'صفحهٔ نمونهٔ روکش‌ها' },
+  ] },
 ];
 
 const athleteImages = [

@@ -298,7 +298,13 @@ footer .monogram { justify-self: start; color: var(--paper); }[dir='rtl'] footer
 .portfolio-design-card h5 { color: #ede8dd; font-size: 19px; line-height: 1.4; margin: 0 0 3px; overflow-wrap: anywhere; }
 .portfolio-design-card p { color: #aaa59c; font-size: 12px; line-height: 1.5; margin: 0 0 12px; }
 .portfolio-design-images { display: grid; gap: 9px; }
-.portfolio-design-images a { display: block; min-width: 0; color: #ede8dd; text-decoration: none; }
+.portfolio-design-open { width: 100%; padding: 0; border: 0; background: transparent; text-align: start; display: block; min-width: 0; color: #ede8dd; text-decoration: none; }
 .portfolio-design-images img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #f4f2ee; }
 .portfolio-design-images span { display: block; font-size: 11px; line-height: 1.45; padding-block: 4px; }
-.portfolio-design-images a:hover, .portfolio-design-images a:focus-visible { outline: 1px solid var(--copper); outline-offset: 3px; }
+.portfolio-design-open:hover, .portfolio-design-open:focus-visible { outline: 1px solid var(--copper); outline-offset: 3px; }
+#logo-design { scroll-margin-block-start: 76px; }
+.portfolio-design-dialog { box-sizing: border-box; max-width: min(94vw, 1050px); max-height: 92dvh; margin: auto; padding: 0; border: 1px solid var(--copper); background: #0d0c0b; color: var(--paper); overflow: auto; }
+.portfolio-design-dialog::backdrop { background: rgba(0,0,0,.82); }
+.portfolio-design-dialog-inner { display: grid; justify-items: end; gap: 8px; padding: 10px; }
+.portfolio-design-dialog button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: #191613; color: var(--paper); font-size: 24px; }
+.portfolio-design-dialog img { display: block; max-width: 100%; max-height: calc(92dvh - 66px); object-fit: contain; }

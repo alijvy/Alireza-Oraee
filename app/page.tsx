@@ -214,6 +214,28 @@ export default function Home() {
   const [entered, setEntered] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   const [activePortfolio, setActivePortfolio] = useState(0);
+  const [designImage, setDesignImage] = useState<{ src: string; label: string } | null>(null);
+  const designDialog = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    let scrollFrame = 0;
+    const goToGallery = () => {
+      const hash = window.location.hash;
+      if (hash !== '#work' && hash !== '#logo-design') return;
+      setEntered(true);
+      if (hash === '#logo-design') setActivePortfolio(2);
+      window.cancelAnimationFrame(scrollFrame);
+      scrollFrame = window.requestAnimationFrame(() => {
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant', block: 'start' });
+      });
+    };
+    goToGallery();
+    window.addEventListener('hashchange', goToGallery);
+    return () => {
+      window.cancelAnimationFrame(scrollFrame);
+      window.removeEventListener('hashchange', goToGallery);
+    };
+  }, []);
   const shellRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const soundRef = useRef<import('howler').Howl | null>(null);
@@ -463,7 +485,7 @@ export default function Home() {
               </button>
             ))}
           </div>
-          <div className="portfolio-preview" aria-live="polite">
+          <div className="portfolio-preview" id="logo-design" aria-live="polite">
             <div className="portfolio-preview-copy">
               <span>{String(activePortfolio + 1).padStart(2, '0')} / 12</span>
               <h4>{t.portfolioCategories[activePortfolio][0]}</h4>
@@ -479,10 +501,13 @@ export default function Home() {
                       {project.images.map((item) => {
                         const label = isFa ? item.fa : item.en;
                         return (
-                          <a href={item.src} key={item.src} target="_blank" rel="noopener noreferrer" aria-label={isFa ? `نمایش تصویر کامل: ${label}` : `View full image: ${label}`}>
+                          <button type="button" className="portfolio-design-open" key={item.src} onClick={() => {
+                            setDesignImage({ src: item.src, label });
+                            designDialog.current?.showModal();
+                          }} aria-label={isFa ? `نمایش تصویر کامل: ${label}` : `View full image: ${label}`}>
                             <img src={item.src} alt={label} loading="lazy" decoding="async" />
                             <span>{label} ↗</span>
-                          </a>
+                          </button>
                         );
                       })}
                     </div>
@@ -507,6 +532,17 @@ export default function Home() {
             </div>}
           </div>
         </section>
+        <dialog ref={designDialog} className="portfolio-design-dialog"
+          aria-label={designImage?.label || (isFa ? 'تصویر نمونه‌کار' : 'Portfolio image')}
+          onClose={() => setDesignImage(null)}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) event.currentTarget.close();
+          }}>
+          <div className="portfolio-design-dialog-inner">
+            <button type="button" onClick={() => designDialog.current?.close()} aria-label={isFa ? 'بستن تصویر' : 'Close image'}>×</button>
+            {designImage && <img src={designImage.src} alt={designImage.label} />}
+          </div>
+        </dialog>
         <div className="project-grid">
           {t.projects.map(([number, title, client, body, tags]) => (
             <article className="project-card reveal" key={number}>

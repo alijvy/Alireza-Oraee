@@ -52,7 +52,7 @@ const content = {
     workIntro: 'هر خروجی باید بخشی از یک سیستم بزرگ‌تر باشد؛ از Hook تا CTA و از ورودی تا پیگیری.',
     portfolioLabel: 'آرشیو نمونه‌کارها / ۱۲ دسته',
     portfolioTitle: 'نمونه‌کارها را بر اساس تخصص ببین.',
-    portfolioNote: 'نمونه‌های اجرا و نریشن را می‌توانید در این بخش، از طریق لینک پست‌های اصلی در اینستاگرام ببینید.',
+    portfolioNote: 'طراحی‌ها را مستقیم در آرشیو ببینید؛ نمونه‌های اجرا و نریشن به پست‌های اصلی اینستاگرام پیوند دارند.',
     portfolioReady: 'هنوز نمونه‌ای در این دسته منتشر نشده است.',
     sampleLabel: 'نمونه',
     samplePlatform: 'اینستاگرام',
@@ -142,7 +142,7 @@ const content = {
     workIntro: 'Every output should be part of a larger system—from hook to CTA, and from incoming lead to follow-up.',
     portfolioLabel: 'PORTFOLIO ARCHIVE / 12 CATEGORIES',
     portfolioTitle: 'Explore the work by discipline.',
-    portfolioNote: 'Explore on-camera and voiceover samples through the original Instagram posts.',
+    portfolioNote: 'Explore the design gallery here. Performance and voice-over samples link to the original Instagram posts.',
     portfolioReady: 'No samples are published in this category yet.',
     sampleLabel: 'Sample',
     samplePlatform: 'Instagram',
@@ -192,6 +192,16 @@ const content = {
 
 const assetPath = (path: string) => `${import.meta.env.BASE_URL ?? '/'}${path.replace(/^\/+/, '')}`;
 
+const designProjects = [
+  { en: "Arvan Travel", fa: "آروان تراول", typeEn: "Logo", typeFa: "لوگو", images: [{ src: new URL('./portfolio-arvan-logo.webp', import.meta.url).href, en: "Brand mark", fa: "نشان برند" }] },
+  { en: "NIYATUS", fa: "NIYATUS", typeEn: "Logo & mockup", typeFa: "لوگو و موکاپ", images: [{ src: new URL('./portfolio-niyatus-logo.webp', import.meta.url).href, en: "Primary logo", fa: "لوگوی اصلی" }, { src: new URL('./portfolio-niyatus-mockup.webp', import.meta.url).href, en: "Signage mockup", fa: "موکاپ تابلو" }] },
+  { en: "ROMAA", fa: "ROMAA", typeEn: "Logo & mockup", typeFa: "لوگو و موکاپ", images: [{ src: new URL('./portfolio-romaa-logo.webp', import.meta.url).href, en: "Logo variations", fa: "نسخه‌های لوگو" }, { src: new URL('./portfolio-romaa-mockup.webp', import.meta.url).href, en: "Brand applications", fa: "موکاپ کاربردهای برند" }] },
+  { en: "Sheshpari", fa: "شش‌پری", typeEn: "Monogram", typeFa: "مونوگرام", images: [{ src: new URL('./portfolio-sheshpari-logo.webp', import.meta.url).href, en: "Monogram", fa: "مونوگرام" }] },
+  { en: "Modern", fa: "صنایع لاستیکی مدرن", typeEn: "Product catalog", typeFa: "کاتالوگ محصول", images: [{ src: new URL('./portfolio-modern-cover.webp', import.meta.url).href, en: "Catalog cover", fa: "جلد کاتالوگ" }, { src: new URL('./portfolio-modern-products.webp', import.meta.url).href, en: "Product spread", fa: "صفحهٔ محصولات" }] },
+  { en: "A1 Home", fa: "A1 Home", typeEn: "Business card & social graphics", typeFa: "کارت ویزیت و گرافیک شبکه‌های اجتماعی", images: [{ src: new URL('./portfolio-a1-card.webp', import.meta.url).href, en: "Business card mockup", fa: "موکاپ کارت ویزیت" }, { src: new URL('./portfolio-a1-social.webp', import.meta.url).href, en: "Social media covers", fa: "کاورهای شبکه‌های اجتماعی" }] },
+  { en: "Travel social graphics", fa: "گرافیک صفحهٔ گردشگری", typeEn: "Social media covers", typeFa: "کاورهای شبکه‌های اجتماعی", images: [{ src: new URL('./portfolio-travel-social.webp', import.meta.url).href, en: "Travel cover series", fa: "مجموعهٔ کاورهای گردشگری" }] },
+];
+
 const athleteImages = [
   assetPath('/images/ali-handstand-blocks.jpg'),
   assetPath('/images/ali-handstand.jpg'),
@@ -210,6 +220,9 @@ export default function Home() {
   const isFa = language === 'fa';
   const t = content[language];
   const activeSamples = activePortfolio === 7 ? narrationSamples : activePortfolio === 8 ? onCameraSamples : [];
+  const activeDesigns = activePortfolio === 2 ? designProjects.slice(0, 4)
+    : activePortfolio === 3 ? [designProjects[1], designProjects[2]]
+    : activePortfolio === 4 ? designProjects.slice(4) : [];
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -454,9 +467,29 @@ export default function Home() {
             <div className="portfolio-preview-copy">
               <span>{String(activePortfolio + 1).padStart(2, '0')} / 12</span>
               <h4>{t.portfolioCategories[activePortfolio][0]}</h4>
-              {activeSamples.length === 0 && <p>{t.portfolioReady}</p>}
+              {activeSamples.length === 0 && activeDesigns.length === 0 && <p>{t.portfolioReady}</p>}
             </div>
-            {activeSamples.length > 0 ? (
+            {activeDesigns.length > 0 ? (
+              <div className="portfolio-design-grid">
+                {activeDesigns.map((project) => (
+                  <article className="portfolio-design-card" key={project.en}>
+                    <h5>{isFa ? project.fa : project.en}</h5>
+                    <p>{isFa ? project.typeFa : project.typeEn}</p>
+                    <div className="portfolio-design-images">
+                      {project.images.map((item) => {
+                        const label = isFa ? item.fa : item.en;
+                        return (
+                          <a href={item.src} key={item.src} target="_blank" rel="noopener noreferrer" aria-label={isFa ? `نمایش تصویر کامل: ${label}` : `View full image: ${label}`}>
+                            <img src={item.src} alt={label} loading="lazy" decoding="async" />
+                            <span>{label} ↗</span>
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : activeSamples.length > 0 ? (
               <ol className="portfolio-sample-list">
                 {activeSamples.map((url, index) => (
                   <li key={url}>

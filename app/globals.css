@@ -292,3 +292,13 @@ footer .monogram { justify-self: start; color: var(--paper); }[dir='rtl'] footer
   .experience-date { grid-column: 2; grid-row: 2; }
   .experience-row > div { grid-row: 1; }
 }
+
+.portfolio-design-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; min-width: 0; align-content: center; }
+.portfolio-design-card { background: #0d0c0b; border: 1px solid rgba(231,105,42,.26); min-width: 0; padding: 14px; }
+.portfolio-design-card h5 { color: #ede8dd; font-size: 19px; line-height: 1.4; margin: 0 0 3px; overflow-wrap: anywhere; }
+.portfolio-design-card p { color: #aaa59c; font-size: 12px; line-height: 1.5; margin: 0 0 12px; }
+.portfolio-design-images { display: grid; gap: 9px; }
+.portfolio-design-images a { display: block; min-width: 0; color: #ede8dd; text-decoration: none; }
+.portfolio-design-images img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #f4f2ee; }
+.portfolio-design-images span { display: block; font-size: 11px; line-height: 1.45; padding-block: 4px; }
+.portfolio-design-images a:hover, .portfolio-design-images a:focus-visible { outline: 1px solid var(--copper); outline-offset: 3px; }

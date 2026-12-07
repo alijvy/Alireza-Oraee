@@ -198,13 +198,25 @@ const designProjects = [
   { en: "ROMAA", fa: "ROMAA", typeEn: "Logo & mockup", typeFa: "لوگو و موکاپ", images: [{ src: new URL('./portfolio-romaa-logo.webp', import.meta.url).href, en: "Logo variations", fa: "نسخه‌های لوگو" }, { src: new URL('./portfolio-romaa-mockup.webp', import.meta.url).href, en: "Brand applications", fa: "موکاپ کاربردهای برند" }] },
   { en: "Sheshpari", fa: "شش‌پری", typeEn: "Monogram", typeFa: "مونوگرام", images: [{ src: new URL('./portfolio-sheshpari-logo.webp', import.meta.url).href, en: "Monogram", fa: "مونوگرام" }] },
   { en: "Modern", fa: "صنایع لاستیکی مدرن", typeEn: "Product catalog", typeFa: "کاتالوگ محصول", images: [{ src: new URL('./portfolio-modern-cover.webp', import.meta.url).href, en: "Catalog cover", fa: "جلد کاتالوگ" }, { src: new URL('./portfolio-modern-products.webp', import.meta.url).href, en: "Product spread", fa: "صفحهٔ محصولات" }] },
-  { en: "A1 Home", fa: "A1 Home", typeEn: "Business card & social graphics", typeFa: "کارت ویزیت و گرافیک شبکه‌های اجتماعی", images: [{ src: new URL('./portfolio-a1-card.webp', import.meta.url).href, en: "Business card mockup", fa: "موکاپ کارت ویزیت" }, { src: new URL('./portfolio-a1-social.webp', import.meta.url).href, en: "Social media covers", fa: "کاورهای شبکه‌های اجتماعی" }] },
+  { en: "A1 Home", fa: "A1 Home", typeEn: "Business card & social graphics", typeFa: "کارت ویزیت و گرافیک شبکه‌های اجتماعی", images: [{ src: new URL('./portfolio-a1-card.webp', import.meta.url).href, en: "Business card mockup", fa: "موکاپ کارت ویزیت" }, { src: new URL('./portfolio-a1-social.webp', import.meta.url).href, en: "Social media covers", fa: "کاورهای شبکه‌های اجتماعی" }, { src: new URL('./portfolio-a1-brand-story.webp', import.meta.url).href, en: 'Company introduction story', fa: 'استوری معرفی شرکت' }, { src: new URL('./portfolio-a1-property-story.webp', import.meta.url).href, en: 'Property campaign story', fa: 'استوری کمپین املاک' }] },
   { en: "Travel social graphics", fa: "گرافیک صفحهٔ گردشگری", typeEn: "Social media covers", typeFa: "کاورهای شبکه‌های اجتماعی", images: [{ src: new URL('./portfolio-travel-social.webp', import.meta.url).href, en: "Travel cover series", fa: "مجموعهٔ کاورهای گردشگری" }] },
   { en: 'Karen Industrial Group', fa: 'گروه صنعتی کارن', typeEn: 'Coating & wrapping catalogue', typeFa: 'طراحی کاتالوگ رنگ و لمینیت', images: [
     { src: new URL('./portfolio-karen-cover.webp', import.meta.url).href, en: 'Catalogue cover', fa: 'جلد کاتالوگ' },
     { src: new URL('./portfolio-karen-coating.webp', import.meta.url).href, en: 'Coating spread', fa: 'صفحهٔ رنگ‌آمیزی' },
     { src: new URL('./portfolio-karen-finishes.webp', import.meta.url).href, en: 'Finishes spread', fa: 'صفحهٔ نمونهٔ روکش‌ها' },
   ] },
+  { en: 'Mitrawin', fa: 'میتراوین', typeEn: 'Promotional poster', typeFa: 'پوستر تبلیغاتی', images: [{ src: new URL('./portfolio-mitrawin-poster.webp', import.meta.url).href, en: 'Mitrawin poster', fa: 'پوستر میتراوین' }] },
+  { en: 'Evolve learning series', fa: 'مجموعهٔ آموزشی Evolve', typeEn: 'Social media covers', typeFa: 'کاورهای آموزشی شبکه‌های اجتماعی', images: [{ src: new URL('./portfolio-evolve-social.webp', import.meta.url).href, en: 'Selected social covers', fa: 'کاورهای منتخب' }] },
+  { en: 'Arvan Travel', fa: 'آروان تراول', typeEn: 'Branded passport cover', typeFa: 'طرح چاپی جلد پاسپورت', images: [{ src: new URL('./portfolio-arvan-passport-cover.webp', import.meta.url).href, en: 'Passport cover artwork', fa: 'طرح جلد پاسپورت' }] },
+];
+const bannerProjects = [
+  { en: 'Kardeş Yadak', fa: 'کاردش یدک', typeEn: 'Automotive parts banner', typeFa: 'بنر لوازم یدکی', images: [{ src: new URL('./portfolio-kardes-banner.webp', import.meta.url).href, en: 'Kardeş Yadak banner', fa: 'بنر کاردش یدک' }] },
+  { en: 'Kaya Yadak', fa: 'کایا یدک', typeEn: 'Automotive parts banner', typeFa: 'بنر لوازم یدکی', images: [{ src: new URL('./portfolio-kaya-banner.webp', import.meta.url).href, en: 'Kaya Yadak banner', fa: 'بنر کایا یدک' }] },
+];
+
+const performanceClips = [
+  { src: new URL('./portfolio-performance-1.mp4', import.meta.url).href, poster: new URL('./portfolio-performance-1.webp', import.meta.url).href, fa: 'اجرای جلوی دوربین در تعمیرگاه', en: 'On-camera performance in a workshop' },
+  { src: new URL('./portfolio-performance-2.mp4', import.meta.url).href, poster: new URL('./portfolio-performance-2.webp', import.meta.url).href, fa: 'اجرای جلوی دوربین، گفتار مستقیم', en: 'Direct-to-camera performance' },
 ];
 
 const athleteImages = [
@@ -319,10 +331,11 @@ export default function Home() {
         });
 
         if (window.innerWidth > 760) {
-          gsap.to('.athlete-track', {
-            xPercent: isFa ? -58 : 58,
+          const track = shellRef.current?.querySelector<HTMLElement>('.athlete-track');
+          if (track) gsap.to(track, {
+            x: () => (isFa ? -1 : 1) * Math.max(0, track.scrollWidth - (track.lastElementChild?.getBoundingClientRect().width || window.innerWidth * .46)),
             ease: 'none',
-            scrollTrigger: { trigger: '.athlete-scroll', start: 'top top', end: 'bottom bottom', scrub: 1.15 },
+            scrollTrigger: { trigger: '.athlete-scroll', start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true },
           });
         }
       }, shellRef);
@@ -479,7 +492,7 @@ export default function Home() {
               const samples = index === 7 ? narrationSamples : index === 8 ? onCameraSamples : [];
               const designs = index === 2 ? designProjects.slice(0, 4)
                 : index === 3 ? [designProjects[1], designProjects[2]]
-                : index === 4 ? designProjects.slice(4) : [];
+                : index === 4 ? designProjects.slice(4) : index === 6 ? bannerProjects : [];
 
               return (
                 <div className="portfolio-accordion-item" id={rowId} key={code}>
@@ -500,6 +513,9 @@ export default function Home() {
                     </button>
                   </h4>
                   <div className="portfolio-accordion-panel" id={panelId} aria-labelledby={triggerId} hidden={!isOpen}>
+                    {isOpen && index === 8 && (
+                      <a className="performance-jump" href="#athlete">{isFa ? 'تماشای دو ویدیو در اسلایدر پایین' : 'Watch two videos in the slider below'} ↓</a>
+                    )}
                     {isOpen && (designs.length > 0 ? (
                       <div className="portfolio-design-grid">
                         {designs.map((project) => (
@@ -571,8 +587,19 @@ export default function Home() {
             <p>{t.athleteBody}</p>
           </div>
           <div className="athlete-track">
+            {performanceClips.map((clip, index) => (
+              <figure className="athlete-clip" key={clip.src}>
+                <video src={clip.src} poster={clip.poster} controls playsInline preload="none" aria-label={isFa ? clip.fa : clip.en} onPlay={(event) => {
+                  const current = event.currentTarget;
+                  current.closest('.athlete-track')?.querySelectorAll('video').forEach(video => {
+                    if (video !== current) video.pause();
+                  });
+                }} />
+                <figcaption><span>0{index + 1}</span>{isFa ? clip.fa : clip.en}</figcaption>
+              </figure>
+            ))}
             {athleteImages.map((src, index) => (
-              <figure key={src}><img src={src} alt={t.athleteLabels[index]} /><figcaption><span>0{index + 1}</span>{t.athleteLabels[index]}</figcaption></figure>
+              <figure key={src}><img src={src} alt={t.athleteLabels[index]} /><figcaption><span>0{index + performanceClips.length + 1}</span>{t.athleteLabels[index]}</figcaption></figure>
             ))}
           </div>
         </div>

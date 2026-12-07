@@ -300,3 +300,15 @@ footer .monogram { justify-self: start; color: var(--paper); }[dir='rtl'] footer
 .portfolio-design-dialog-inner { display: grid; justify-items: end; gap: 8px; padding: 10px; }
 .portfolio-design-dialog button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: #191613; color: var(--paper); font-size: 24px; }
 .portfolio-design-dialog img { display: block; max-width: 100%; max-height: calc(92dvh - 66px); object-fit: contain; }
+
+.performance-jump { display: inline-flex; color: var(--paper); margin-block-end: 14px; text-underline-offset: 4px; font-size: 13px; }
+.performance-jump:hover, .performance-jump:focus-visible { color: var(--copper); }
+.athlete-scroll { height: 440vh; }
+[dir='ltr'] .athlete-track { flex-direction: row-reverse; }
+.athlete-track .athlete-clip { display: grid; grid-template-rows: auto minmax(0,1fr); align-content: stretch; }
+.athlete-track .athlete-clip figcaption { position: static; grid-row: 1; padding: 14px 18px; letter-spacing: normal; background: #141210; }
+.athlete-track .athlete-clip video { display: block; grid-row: 2; width: 100%; height: 100%; min-height: 0; object-fit: contain; background: #0b0a09; }
+@media (max-width: 760px) {
+  .athlete-scroll { height: auto; }
+  .athlete-track .athlete-clip { height: min(78svh, 660px); }
+}

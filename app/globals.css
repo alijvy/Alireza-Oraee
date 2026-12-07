@@ -380,3 +380,22 @@ footer .monogram { justify-self: start; color: var(--paper); }[dir='rtl'] footer
 @media (prefers-reduced-motion: reduce) {
   .featured-preview img { transition: none; }
 }
+
+.case-study { padding: clamp(20px, 3.8vw, 56px); }
+.case-study-context { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: start; gap: clamp(18px, 4vw, 58px); }
+.case-study h4 { font: 800 clamp(25px, 3.2vw, 48px)/1.2 'Lahzeh'; text-wrap: balance; }
+.case-study dl, .collaboration-scopes dl { display: grid; gap: 12px; margin: 18px 0 0; }
+.case-study dt, .collaboration-scopes dt { color: var(--paper); font-size: 13px; font-weight: 800; }
+.case-study dd, .collaboration-scopes dd { margin: 3px 0 0; color: #c4bcb0; font-size: 13px; line-height: 1.75; }
+.case-study figure { margin: 0; min-width: 0; }
+.case-study figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.case-study figcaption { margin-top: 6px; color: #c4bcb0; font-size: 11px; }
+.case-study h5 { margin: 28px 0 10px; font-size: 14px; }
+.case-study ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
+.case-study li { display: grid; gap: 7px; padding: 11px; border: 1px solid var(--line); font-size: 12px; line-height: 1.55; }
+.case-study li span { color: var(--copper); font-size: 10px; }
+.collaboration-scopes { margin-block-start: 24px; padding-block-start: 16px; border-block-start: 1px solid var(--line); }
+.collaboration-scopes h3 { margin: 0; color: var(--copper); font: 800 clamp(18px, 2vw, 28px)/1.35 'Lahzeh'; }
+@media (max-width: 760px) {
+  .case-study-context { grid-template-columns: 1fr; }
+}

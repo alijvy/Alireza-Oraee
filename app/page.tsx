@@ -88,9 +88,22 @@ const content = {
       ['کمپین نوروزی · آروان تراول', 'طراحی گرافیک', 'سه طرح تبلیغاتی برای تورهای دبی، استانبول و آنتالیا.', 'دیدن طرح‌های کمپین'],
       ['کمپین تعویض کولر · آقای تأسیسات', 'کمپین و پیگیری فروش', 'از تیزر اینستاگرام و کامنت «۲۰» تا ثبت درخواست و پیگیری تیم فروش.', 'دیدن مسیر کمپین'],
     ],
-    campaignLabel: 'نمونهٔ کمپین',
+    campaignLabel: 'مطالعهٔ موردی · کمپین فروش',
     campaignTitle: 'کمپین تعویض کولر آقای تأسیسات',
-    campaignBody: 'برای این کمپین، ایده و تیزرهای اینستاگرام را به مسیر ثبت درخواست وصل کردم. مخاطب با کامنت «۲۰» اطلاعات طرح را در دایرکت می‌گرفت و می‌توانست درخواستش را برای پیگیری تیم فروش ثبت کند.',
+    campaignDetails: [
+      ['هدف', 'برای طرح تعویض کولر، علاقهٔ مخاطب اینستاگرام را به درخواست قابل پیگیری برای تیم فروش تبدیل کنیم.'],
+      ['نقش من', 'ایده‌پردازی کمپین، تولید محتوای اینستاگرام و اتصال مسیر دریافت درخواست به پیگیری فروش.'],
+      ['خروجی', 'تیزر و محتوای تبلیغاتی، طرح بیلبورد و مسیری برای معرفی طرح در دایرکت و ثبت درخواست مشتری.'],
+    ],
+    campaignStepsLabel: 'مسیر مشتری',
+    campaignSteps: ['تماشای تیزر و کامنت «۲۰»', 'دریافت جزئیات طرح در دایرکت', 'ثبت درخواست', 'پیگیری تلفنی توسط تیم فروش'],
+    campaignProof: 'طرح بیلبورد کمپین تعویض کولر',
+    collaborationTitle: 'برای چه پروژه‌هایی می‌تونی روی من حساب کنی؟',
+    collaborationScopes: [
+      ['استراتژی و تولید محتوا', 'از ایده و سناریو تا تصویربرداری، تدوین، اجرا و نریشن.'],
+      ['طراحی و کمپین فروش', 'طراحی بصری، محتوای تبلیغاتی و برنامه‌ریزی کمپین.'],
+      ['اتوماسیون و مشاوره', 'راه‌اندازی مسیر ثبت و پیگیری مشتری و مشاوره برای شروع کسب‌وکار آنلاین.'],
+    ],
     projects: [
       ['01', 'سیستم خودکار جذب و پیگیری مشتری', 'طراحی و پیاده‌سازی', 'سیستمی ساختم که شماره تماس و اطلاعاتی را که مشتری در تلگرام یا اینستاگرام وارد می‌کند، خودکار در Google Sheets ثبت می‌کند. به‌محض ثبت درخواست، کارشناس فروش تلفنی اعلان می‌گیرد تا با مشتری تماس بگیرد و پیگیری را انجام دهد. این‌طوری درخواست‌های هر دو کانال در یک جا ثبت می‌شوند و فروشنده لازم نیست برای پیداکردنشان پیام‌ها را بگردد.', ['TELEGRAM', 'INSTAGRAM', 'GOOGLE SHEETS']],
       ['02', 'دستیار فروش هوش مصنوعی در تلگرام', 'طراحی و ساخت ربات', 'یک ربات تلگرامی ساختم که محصولات را معرفی می‌کند و به مشتری در مرحلهٔ انتخاب و خرید راهنمایی می‌دهد. مشتری می‌تواند قبل از صحبت با فروشنده، اطلاعات اولیهٔ محصول را از داخل همان گفت‌وگو بگیرد.', ['TELEGRAM BOT', 'AI ASSISTANT', 'PRODUCT GUIDANCE']],
@@ -193,9 +206,22 @@ const content = {
       ['Nowruz campaign · Arvan Travel', 'Graphic design', 'Three campaign designs for tours to Dubai, Istanbul, and Antalya.', 'View the campaign designs'],
       ['Air-cooler trade-in · Mr. Taasisat', 'Campaign & sales follow-up', 'From Instagram videos and a “comment 20” call to action to sign-ups and sales follow-up.', 'See how the campaign worked'],
     ],
-    campaignLabel: 'CAMPAIGN EXAMPLE',
+    campaignLabel: 'CASE STUDY · SALES CAMPAIGN',
     campaignTitle: 'Mr. Taasisat air-cooler trade-in campaign',
-    campaignBody: 'I connected the campaign’s Instagram videos to a sign-up flow. People who commented “20” received the offer details by DM and could submit a request for the sales team to follow up.',
+    campaignDetails: [
+      ['Goal', 'Turn Instagram interest in the cooler trade-in offer into inquiries the sales team could follow up on.'],
+      ['My role', 'Developed the concept, produced Instagram content, and connected the inquiry flow to sales follow-up.'],
+      ['Deliverables', 'Campaign videos and promotional content, billboard artwork, and a flow for sharing offer details by DM and collecting sign-ups.'],
+    ],
+    campaignStepsLabel: 'Customer journey',
+    campaignSteps: ['Watch the video and comment “20”', 'Get the offer details by DM', 'Submit a request', 'Receive a call from the sales team'],
+    campaignProof: 'Cooler trade-in campaign billboard artwork',
+    collaborationTitle: 'What you can hire me for',
+    collaborationScopes: [
+      ['Content strategy & production', 'Concepts and scripts, filming, editing, on-camera presentation, and voice-over.'],
+      ['Design & sales campaigns', 'Visual design, promotional content, and campaign planning.'],
+      ['Automation & consulting', 'Lead capture and follow-up workflows, and advice on launching an online business.'],
+    ],
     projects: [
       ['01', 'Automated lead capture & follow-up', 'DESIGNED AND BUILT', 'I built a workflow that saves phone numbers and other details customers submit on Telegram or Instagram to Google Sheets. When a new inquiry is recorded, a sales rep gets a notification and follows up by phone. Both channels feed one list, so reps don’t have to search through separate inboxes.', ['TELEGRAM', 'INSTAGRAM', 'GOOGLE SHEETS']],
       ['02', 'Telegram AI sales assistant', 'BOT DESIGN AND DEVELOPMENT', 'I built a Telegram bot that introduces products and guides customers as they decide what to buy. They can get initial product information in the chat before speaking with a sales rep.', ['TELEGRAM BOT', 'AI ASSISTANT', 'PRODUCT GUIDANCE']],
@@ -731,10 +757,29 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <article className="campaign-note reveal" id="cooler-trade-in">
-            <p>{t.campaignLabel}</p>
-            <h4>{t.campaignTitle}</h4>
-            <p>{t.campaignBody}</p>
+          <article className="campaign-note case-study reveal" id="cooler-trade-in" aria-labelledby="campaign-title">
+            <div className="case-study-context">
+              <div>
+                <p className="case-study-kicker">{t.campaignLabel}</p>
+                <h4 id="campaign-title">{t.campaignTitle}</h4>
+                <dl>
+                  {t.campaignDetails.map(([label, detail]) => <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>)}
+                </dl>
+              </div>
+              <figure>
+                <button type="button" className="portfolio-design-open" onClick={() => {
+                  setDesignImage({ src: bannerProjects[2].images[0].src, label: t.campaignProof });
+                  designDialog.current?.showModal();
+                }} aria-label={isFa ? 'نمایش طرح بیلبورد در اندازهٔ کامل' : 'View the full-size billboard artwork'}>
+                  <img src={bannerProjects[2].images[0].src} alt={t.campaignProof} loading="lazy" decoding="async" />
+                </button>
+                <figcaption>{t.campaignProof}</figcaption>
+              </figure>
+            </div>
+            <h5>{t.campaignStepsLabel}</h5>
+            <ol>
+              {t.campaignSteps.map((step, index) => <li key={step}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{step}</li>)}
+            </ol>
           </article>
         </section>
       </section>
@@ -797,6 +842,12 @@ export default function Home() {
           <p className="section-kicker reveal">{t.contactKicker}</p>
           <h2 className="section-title reveal">{t.contactTitle}</h2>
           <p className="body-copy reveal">{t.contactBody}</p>
+          <section className="collaboration-scopes reveal" aria-labelledby="collaboration-title">
+            <h3 id="collaboration-title">{t.collaborationTitle}</h3>
+            <dl>
+              {t.collaborationScopes.map(([label, scope]) => <div key={label}><dt>{label}</dt><dd>{scope}</dd></div>)}
+            </dl>
+          </section>
           <p className="links-note reveal">{t.linksNote}</p>
           <div className="network-list reveal">
             {contactProfiles.map(({ label, href, handle }, index) => (
